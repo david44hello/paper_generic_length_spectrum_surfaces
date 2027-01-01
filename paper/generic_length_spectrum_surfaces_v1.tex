@@ -1,0 +1,727 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Wolpert's (1979) Length Spectrum Theorem Holds for Generic Surfaces of Variable Negative Curvature},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pa}{\partial}
+\newcommand{\Ms}{\mathcal M}
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\Vs}{\mathcal V}
+\newcommand{\Us}{\mathcal U}
+\newcommand{\Bs}{\mathcal B}
+\newcommand{\Rs}{\mathcal R}
+\newcommand{\Pm}{\mathbf P}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dGH}{d_{GH}}
+
+\title[Generic surfaces and the set of lengths]{Wolpert's (1979) Length Spectrum Theorem Holds for Generic Surfaces of Variable Negative Curvature}
+\author{Dave Goel}
+\subjclass[2020]{Primary 53C22; Secondary 37D40, 53C24, 58J53}
+\keywords{length spectrum, closed geodesics, negative curvature, generic metrics, length spectrum rigidity, geodesic flow, Livshits theorem, X-ray transform}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25868990}{January 1, 2027, 15:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/SKKCH.XSFCH}{mathpreprints.org/SKKCH.XSFCH}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Wolpert proved in 1979 that a generic closed orientable hyperbolic surface is determined up to isometry, among hyperbolic surfaces, by the lengths of its closed geodesics, counted with multiplicity. We prove a theorem of this kind for generic surfaces of variable negative curvature, and we use only the \emph{set} of the lengths. We do not suppose that the multiplicities of the lengths, the homotopy classes of the geodesics or the genus of the second surface are known. More precisely, let $h$ be a smooth negatively curved metric on a closed surface, and let $J\ge1$. If the number $k$ is large in comparison with $h$ and $J$, then a generic metric of class $C^k$ near $h$ is determined up to isometry by its set of lengths among all closed surfaces of class $C^k$ whose curvature is in the interval $[-J,-\frac1J]$. The second surface can be far away from the first one, and there is no bound for the derivatives of its metric. We also have a version for smooth metrics, in which the derivatives of the curvature of the second metric are controlled by the first metric, in an arbitrary prescribed way. Examples of Vign\'eras and Sunada show that one cannot omit the word generic. The earlier results on unmarked lengths in variable curvature that we know compare metrics that are close to each other or joined by a deformation, or suppose that one of them is hyperbolic. The main step recovers the homotopy classes from the lengths. By a theorem of Drach and Kaloshin the lengths are well separated for almost all metrics in suitable families, and so we can follow a second surface with the same lengths when the first metric is changed. For this we prove a stability estimate for integrals over closed geodesics that needs only finitely many derivatives of the metric, by elementary means. Then we look at the closed geodesics that run around one fixed closed geodesic very often. The leading terms of their lengths give a homeomorphism between the circles at infinity, which is linear in suitable coordinates, and we show that it is equivariant. We call this reading the boundary from one geodesic.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/SKKCH.XSFCH}{mathpreprints.org/SKKCH.XSFCH} and \href{https://github.com/david44hello/paper_generic_length_spectrum_surfaces/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2027-01-01, 15:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25868990}{doi:10.5281/zenodo.25868990} (latest \href{https://doi.org/10.5281/zenodo.25868989}{25868989}) \textperiodcentered{} \href{https://github.com/david44hello/paper_generic_length_spectrum_surfaces/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_generic_length_spectrum_surfaces/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+The lengths of the closed geodesics of a negatively curved surface are the periods of the closed orbits of its geodesic flow, and they are the classical counterpart of the eigenvalues of the Laplace operator. Do they determine the surface? Wolpert \cite{W} proved in 1979 that this is so for generic orientable hyperbolic surfaces among all hyperbolic surfaces, when the lengths are counted with multiplicity. Drach and Kaloshin \cite{DK} call it one of the open questions whether the length spectrum of a negatively curved metric determines the metric up to a change of coordinates. If one knows in addition which length belongs to which free homotopy class, then the answer is yes for all surfaces, by the theorem of Otal \cite{O} and Croke \cite{Cr}. DeWitt, Durham, Marshall Reber and O'Hare \cite{DDRO} ask when this marking is necessary for rigidity and when it is superfluous. In this paper we show that it is superfluous for generic surfaces of variable negative curvature, in the following sense.
+
+\begin{itemize}
+\item Near every smooth metric of negative curvature on a closed surface, a generic metric of class $C^k$ is determined up to isometry by the \emph{set} of the lengths of its closed geodesics, among all closed surfaces of class $C^k$ whose curvature is in a given interval $[-J,-\frac1J]$ (Theorem~\ref{main}). Here $k$ has to be large in comparison with the given smooth metric and with $J$. There is a version for smooth metrics (Theorem~\ref{smooth}).
+\item For variable curvature this seems to be the first result of this kind in which the two metrics are not supposed to be close to each other or joined by a deformation, and neither of them has constant curvature (Table~\ref{known}).
+\item Among these surfaces the set of lengths of a generic metric determines the genus, the multiplicities, which are all equal to one by a theorem of Abraham and Anosov \cite{Ab,An}, and the free homotopy classes of the closed geodesics, up to an isomorphism of the fundamental groups. So it determines the marked length spectrum, and then the theorem of Otal and Croke gives the isometry.
+\item The integrals over the closed geodesics of bounded length control a symmetric tensor without divergence whose derivatives are bounded, up to an error that is exponentially small in the length, with constants that are uniform on compact families of metrics and need only finitely many derivatives (Proposition~\ref{stability}). The proof is elementary.
+\end{itemize}
+
+\begin{table}[ht]
+\small
+\caption{Lengths of closed geodesics without the marking, in negative curvature: some known results, and what this paper adds.}\label{known}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.255\textwidth}>{\raggedright\arraybackslash}p{0.275\textwidth}>{\raggedright\arraybackslash}p{0.145\textwidth}@{}}
+\toprule
+ & The metric $g$ & is compared with & Lengths \\
+\midrule
+Wolpert (1979) \cite{W} & generic orientable hyperbolic surface & hyperbolic surfaces & with multiplicity\\\addlinespace
+Guillemin, Kazhdan (1980) \cite{GK}; Croke, Sharafutdinov (1998) \cite{CS} & every metric; surfaces \cite{GK}, all dimensions \cite{CS} & deformations of $g$ & set\\\addlinespace
+DeWitt, Durham, Marshall Reber, O'Hare (2026) \cite{DDRO} & smooth, with exponential gaps between the lengths, all dimensions & metrics close to $g$ & set\\\addlinespace
+Humbert (2026) \cite{Hu} & hyperbolic surface & metrics close to $g$ in $C^2$; strictly $\frac19$-pinched metrics, which must be hyperbolic & with multiplicity\\
+\midrule
+This paper, Theorem~\ref{main} & generic of class $C^k$ near a smooth metric, $k$ large (depending on this metric and $J$), surfaces, variable curvature & \emph{every} closed surface of class $C^k$ with $-J\le K\le-\frac1J$, of any genus & set\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The length spectrum.}
+In this paper a \emph{surface} is a closed connected surface with a Riemannian metric of negative curvature. It may be orientable or not. The metrics are of class $C^k$ with $k\ge8$, or smooth. For a surface $(S,g)$ let $\Cs(S)$ be the set of the nontrivial free homotopy classes of closed curves, where a class and its inverse are identified. Every $c\in\Cs(S)$ contains exactly one closed geodesic up to the parametrization, which we also denote by $c$. Let $L_g(c)$ be its length. Classes that are powers of other classes are included. The \emph{set of lengths} of $(S,g)$ is
+\[
+      \mathcal L(g)=\{L_g(c):c\in\Cs(S)\}\subset(0,\infty).
+\]
+This is a discrete closed set. The lengths are \emph{not} counted with multiplicity. Two surfaces $(S,g)$ and $(S',g')$ have the same \emph{marked} length spectrum if there is an isomorphism $\theta:\pi_1(S')\to\pi_1(S)$ with $L_g(\theta(c'))=L_{g'}(c')$ for all $c'\in\Cs(S')$. $K_g$ is the curvature of $g$. A subset of a topological space is called \emph{residual} if it contains a countable intersection of open dense subsets.
+
+\begin{theorem}\label{main}
+Let $S$ be a closed connected surface, $h$ a smooth metric of negative curvature on $S$, and $J\ge1$. There are a neighbourhood $\Vs$ of $h$ in the $C^3$ topology and a number $k_0\ge8$ such that for every $k\ge k_0$ there is a residual subset $\Rs$ of $\Vs\cap C^k$, for the topology of $C^k$, with the following property. If $g\in\Rs$, and if $(S',g')$ is a closed connected surface of class $C^k$ with
+\begin{equation}\label{bounds}
+    -J\le K_{g'}\le-\frac1J
+\end{equation}
+and $\mathcal L(g')=\mathcal L(g)$, then $(S',g')$ is isometric to $(S,g)$.
+\end{theorem}
+
+By Baire's theorem $\Rs$ is dense in $\Vs\cap C^k$, because the metrics of class $C^k$ in $\Vs$ are an open subset of a Banach space. We do not suppose that $S'$ is diffeomorphic to $S$ or that $g'$ is close to $g$, and there is no bound for the derivatives of $g'$. The number $J$ is given before $k$: our proof needs that $k$ is large in comparison with the pinching constant $J$ and with the geometry of $h$. So the theorem is local in the space of the metrics $g$, but not in the space of the metrics $g'$. A residual subset of the space of metrics of class $C^k$ need not contain a smooth metric. Therefore smooth metrics need a separate theorem.
+
+\paragraph{Smooth metrics.} We fix a smooth metric on $S$ for the norms. For a smooth metric $g$ on $S$ let $N_i(g)$ be the sum of the norm of $g$ in $C^i$ and the maximum of $|g^{-1}|$. Then $\max|\nabla^iK_g|$ is bounded by a function of $N_{i+2}(g)$.
+
+\begin{theorem}\label{smooth}
+Let $S$ be a closed connected surface, and let $\Phi_1,\Phi_2,\dots$ be continuous nondecreasing functions from $[0,\infty)$ to $(0,\infty)$. There is a residual subset $\Rs$ of the space of smooth metrics of negative curvature on $S$, with the $C^\infty$ topology, with the following property. If $g\in\Rs$, and if $(S',g')$ is a smooth closed connected surface of negative curvature with $\mathcal L(g')=\mathcal L(g)$ and
+\begin{equation}\label{control}
+    \max|\nabla^iK_{g'}|\le\Phi_i\big(N_{i+2}(g)\big)\qquad\text{for all }i\ge1,
+\end{equation}
+then $(S',g')$ is isometric to $(S,g)$.
+\end{theorem}
+
+So the second surface can be more irregular than the first one, by any amount that is prescribed by the functions $\Phi_i$. If these functions are large enough, then $g$ itself satisfies (\ref{control}). \emph{It would not be useful to bound the derivatives of $K_{g'}$ by fixed numbers $A_i$:} a generic smooth metric $g$ violates every sequence of bounds for all derivatives that is given in advance, so it would not be one of the metrics with which it is compared. We do not know whether (\ref{control}) can be omitted.
+
+\paragraph{Why not all metrics.}
+Vign\'eras \cite{V} found hyperbolic surfaces with the same length spectrum that are not isometric, and by the method of Sunada \cite{Su} there are also such pairs with variable negative curvature. So some metrics must be excluded. Leininger, McReynolds, Neumann and Reid \cite{LMNR} found pairs of finite coverings of one hyperbolic manifold, also in dimension two, whose volumes have an arbitrarily large quotient and which have the same set of lengths of primitive closed geodesics, for every Riemannian metric on the manifold that they cover. So without multiplicities one cannot expect in general that even the genus is determined.
+
+\paragraph{What is known.}
+\emph{Hyperbolic surfaces.} Wolpert \cite{W} proved that the lengths of the closed geodesics, with multiplicities, determine an orientable hyperbolic surface outside of a proper real analytic subset of the Teichm\"uller space. \emph{Variable curvature, unmarked lengths.} By Guillemin and Kazhdan \cite{GK} a deformation of a negatively curved surface that does not change the set of lengths is trivial, and Croke and Sharafutdinov \cite{CS} extended this to higher dimensions. DeWitt, Durham, Marshall Reber and O'Hare \cite{DDRO} proved a local theorem in all dimensions: a smooth metric $g$ for which the gaps between different lengths are at least $ce^{-C\ell}$, where $\ell$ is the larger one of the two lengths, is determined by the set of these lengths among all metrics that are close to $g$ in a $C^k$ topology. Schenck \cite{Sch} proved that the metrics with such gaps are dense in the $C^k$ topology. Drach and Kaloshin \cite{DK} proved that they are prevalent among the metrics of class $C^k$, and in their theorem the constant $C$ grows only like $\sqrt k$. They write that their theorem together with the one in \cite{DDRO} may imply that local rigidity is prevalent. Before that, they proved a local theorem for a prevalent set of expanding maps of the circle \cite{DKc}. Humbert \cite{Hu} proved that a strictly $\frac19$-pinched metric on a surface that has the same lengths, with multiplicities, as a hyperbolic metric on this surface is hyperbolic, and that hyperbolic metrics on surfaces are determined in this way among all metrics that are close to them in $C^2$. The local statement in $C^2$ was proved before by Gogolev for metrics of the same area, see the introduction of \cite{Hu}. \emph{Marked lengths.} The conjecture of Burns and Katok \cite{BK} says that the marked length spectrum determines a closed negatively curved manifold. For surfaces it was proved by Otal \cite{O} and Croke \cite{Cr}, and for metrics that are close to each other, in every dimension, by Guillarmou and Lefeuvre \cite{GL}. In \cite{GoelCA} we studied the marked length spectrum in higher dimensions: on every closed manifold of dimension at least three that has a negatively curved metric, an open dense set of such metrics is determined by it among all closed negatively curved manifolds. D'Ambrosio \cite{DA} proved that in dimension at least three the exceptions have infinite codimension. In particular, a generic smooth metric is determined by its marked length spectrum among all closed negatively curved manifolds. In these theorems one knows which closed geodesics correspond to each other. Here this is not known, only the set of numbers is given, and we first have to find the correspondence. \emph{Eigenvalues.} For orientable hyperbolic surfaces the lengths with multiplicities and the spectrum of the Laplace operator determine each other. For variable negative curvature the eigenvalues determine the set of the lengths \cite{CdV,DG}, but there is no way known from the lengths to the eigenvalues. Recently Oksanen, Salo and Ylinen \cite{OSY1,OSY2} proved that the eigenvalues of the Laplace operator determine a generic metric on every closed manifold among all closed Riemannian manifolds, without any assumption on the curvature. Neither their theorem nor ours follows from the other one. The reduction with Baire's theorem in Section~\ref{secred} is similar to theirs, and the rest of the proof is different.
+
+These are examples, and we do not know all results in this field. We did not find a theorem in the literature that says that generic metrics of variable negative curvature are determined by the unmarked lengths of their closed geodesics, without the assumption that the metrics are close to each other or joined by a deformation.
+
+\subsection*{Idea of the proof}
+Suppose that all metrics $g$ in an open set have partners $g'$ with the same set of lengths that are not isometric to $g$. For most $g$ different closed geodesics have different lengths. So there is a map $\kappa$ from the closed geodesics of $S'$ to those of $S$ that preserves the lengths. At first nothing else is known about this map. It need not be injective, and it need not have anything to do with the topology. But we can vary $g$ in all directions. For good metrics the partners can be followed (Section~\ref{secpartners}), and their derivative gives for every function $\varphi$ on $S$ a tensor $T\varphi$ on $S'$ whose integral over each closed geodesic $c'$ is the integral of $\varphi$ over $\kappa(c')$, with a positive weight (Section~\ref{secT}). Here we need the theorem of Drach and Kaloshin in its precise form. For almost all metrics in suitable families of metrics of class $C^k$ two different lengths that are at most $\ell$ have a distance of at least $e^{-B\sqrt k\,\ell}$, up to a factor. (For generic metrics in the sense of Baire this is false, by Dolgopyat and Jakobson \cite[Theorem~4.1]{DJ}. So we use Baire's theorem only to get an open set of metrics with partners, and we choose the metric in this open set with the help of a probability.) On the other hand, a tensor of class $C^k$ without divergence whose integrals over all closed geodesics of length at most $\ell$ vanish is not larger than $e^{-ck\ell}$, up to a factor (Proposition~\ref{stability}). If $k$ is large, then $k$ wins against $\sqrt k$. Drach and Kaloshin use this comparison for maps of the circle \cite[Remark~1.2]{DKc}. The step in which the gaps identify the closed geodesics up to a certain length, and a stability estimate does the rest, is also in the proof of \cite[Theorem~5.2.1]{DDRO} and in \cite{DKc}. The partner $g'$ also has only finitely many derivatives with good bounds. For smooth metrics such estimates follow from the microlocal analysis of the X-ray transform by Guillarmou \cite{Gu}, by Guillarmou and Lefeuvre \cite{GL}, and by Guillarmou, Knieper and Lefeuvre \cite{GKL}. We give an elementary proof in which all constants depend on finitely many derivatives. It combines a theorem of Livshits type for closed geodesics of bounded length with the Fourier series on the circles of unit vectors of Guillemin and Kazhdan \cite{GK}.
+
+On $S$ we can take functions $\varphi$ with small supports. So we can see where the geodesic $\kappa(c')$ is. In this way we find one closed geodesic $\beta'$ of $S'$ with the following property. If $c'$ runs around $\beta'$ very often and then makes an excursion $u'$, then $\kappa(c')$ runs very often around the closed geodesic $\beta$ of which $\kappa(\beta')$ is a power, and makes one excursion $\sigma(u')$ (Section~\ref{secid}). How often is very often depends on the excursion, and such a statement alone does not give a map between the universal coverings.
+
+Here is the main new step (Sections~\ref{secsigma} and~\ref{sechom}). We compare the \emph{leading terms of the lengths}. For a closed geodesic that runs $i$ times around $\beta$ between two excursions this term is the product of $e^{-\chi i}$, where $e^\chi$ is the multiplier of $\beta$, with an arrival number of the first excursion and a departure number of the second one. These two numbers are the linearizing coordinates of $\beta$ on the circle at infinity, taken at the ends of the excursions. Since the lengths agree, $\sigma$ preserves these coordinates up to one constant factor. So $\sigma$ extends to a homeomorphism $F$ between the circles at infinity, which is linear in the coordinates, and its continuity is free. Then we compare the affine structures of the stable leaves, and this shows that $F$ is equivariant for an isomorphism of the fundamental groups. So we can read the whole boundary from one closed geodesic, and we call this \emph{reading the boundary from one geodesic}. For marked lengths, in dimension at least three, D'Ambrosio \cite[Lemmas~4.2 to~4.4]{DA} makes a similar expansion at one closed geodesic, for a regularized length that belongs to four geodesics, and shows that the map between the spheres at infinity, which is given there by the marking, is smooth on the two leaves that are asymptotic to this geodesic. What is new here is that there is no marking, so that this map is not known before: we construct it from the lengths.
+
+\section{The reduction to one proposition}\label{secred}
+
+\paragraph{Compact families.} Let $J\ge1$ and $k\ge8$. A \emph{compact family} is a set $\Ms$ of isometry classes of closed connected surfaces $(S',g')$ with metrics of class $C^{k-1}$ and $-J\le K_{g'}\le-\frac1J$ that is compact in the following sense. For every sequence $(S'_i,g'_i)$ in $\Ms$ there are, for a subsequence, an element $(S',g')$ of $\Ms$ and diffeomorphisms $\psi_i:S'\to S_i'$ such that $\psi_i^*g'_i\to g'$ in the topology of $C^{k-1}$. We say then that the isometry classes converge.
+
+\emph{Every closed surface of class $C^k$ with {\rm(\ref{bounds})} is in one of countably many compact families.} Indeed let $S'$ be a closed surface with a smooth metric $g^0$, and let $n\in\N$. The set of isometry classes of all metrics $g'$ on $S'$ with $g'\ge\frac1ng^0$, with (\ref{bounds}) and with norm at most $n$ in the H\"older space $C^{k-1,1/2}$ is a compact family by the theorem of Arzel\`a and Ascoli. We call it $\Ms_n(S')$. Up to diffeomorphisms there are countably many closed surfaces $S'$.
+
+\emph{If $g_i\to g$ and $g_i'\to g'$ in $C^3$, and $\mathcal L(g_i)=\mathcal L(g'_i)$ for all $i$, then $\mathcal L(g)=\mathcal L(g')$.} Indeed let $c\in\Cs(S)$. For every $i$ there is $c_i'\in\Cs(S')$ with $L_{g_i'}(c_i')=L_{g_i}(c)$. These lengths are bounded, and $L_{g'_i}/L_{g'}\to1$ uniformly on $\Cs(S')$. So for a subsequence $c'_i=c'$ does not depend on $i$, and $L_{g'}(c')=L_g(c)$. The other inclusion is proved in the same way.
+
+Let $\dGH$ be the distance of Gromov and Hausdorff. Two closed surfaces are isometric if and only if this distance is zero, and it is continuous for the convergence above. We call an element $(S',g')$ of a compact family a \emph{partner} of $g$ if $\mathcal L(g')=\mathcal L(g)$.
+
+
+
+\begin{proposition}\label{core}
+Let $S$ be a closed connected surface, $h$ a smooth metric of negative curvature on $S$ and $J\ge1$. There are a neighbourhood $\Vs$ of $h$ in the $C^3$ topology and a number $k_0\ge8$ such that for every $k\ge k_0$, every compact family $\Ms$ of metrics of class $C^{k-1}$, and every $\varrho_0>0$ the set $\Bs(\Ms,\varrho_0)$ of all $g\in\Vs\cap C^k$ that have a partner in $\Ms$ with $\dGH\ge\varrho_0$ from $(S,g)$ is closed in $\Vs\cap C^k$ and has no interior point.
+\end{proposition}
+
+It is important that $\Vs$ and $k_0$ depend only on $h$ and $J$, and not on $\Ms$. That the set is closed is clear from the remarks above. That it has no interior point is the main part of the paper and is proved in Sections~\ref{seclivshits} to~\ref{sechom}.
+
+\begin{proof}[Proof of Theorem \ref{main} with Proposition \ref{core}]
+Let $\Rs$ be the set of all $g\in\Vs\cap C^k$ that are in none of the sets $\Bs(\Ms_n(S'),\frac1i)$, $n,i\in\N$, for representatives $S'$ of the diffeomorphism classes of closed connected surfaces. By Proposition~\ref{core} $\Rs$ is residual. Let $g\in\Rs$ and let $(S',g')$ be as in the theorem. It is in some $\Ms_n(S')$, and it is a partner of $g$. So its $\dGH$ from $(S,g)$ is less than $\frac1i$ for all $i$. Hence it is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{smooth} with Proposition \ref{core}]
+For $n,j\in\N$ let $\Bs_{n,j}$ be the set of all smooth metrics $g$ of negative curvature on $S$ for which there is a smooth closed connected surface $(S',g')$ with $\mathcal L(g')=\mathcal L(g)$ and (\ref{control}), with $-n\le K_{g'}\le-\frac1n$, with diameter at most $n$ and injectivity radius at least $\frac1n$, and with $\dGH\ge\frac1j$ from $(S,g)$. If $g_a\to g$ in $C^\infty$ and $g_a\in\Bs_{n,j}$, then the corresponding surfaces $(S_a',g'_a)$ have bounds for all derivatives of the curvature, and in harmonic coordinates on balls of a fixed radius bounds for all derivatives of the metric. So by Cheeger's argument a subsequence converges in the $C^\infty$ topology, and since the functions $\Phi_i$ are continuous, $g\in\Bs_{n,j}$. So $\Bs_{n,j}$ is closed. If these sets have no interior points, then the set of all $g$ that are in none of them is residual, and it has the property in the theorem.
+
+Suppose that $h$ is an interior point of $\Bs_{n,j}$. There are $m\in\N$ and $\epsilon_1>0$ such that all smooth metrics $g$ with $\|g-h\|_{C^m}<\epsilon_1$ are in $\Bs_{n,j}$. Let $\Vs$ and $k_0$ belong to $h$ and $J=n$ by Proposition~\ref{core}, and let $k\ge\max(k_0,m,8)$. There is a ball $\Us\subset\Vs\cap C^k$ about $h$ for the norm of $C^k$ such that all smooth metrics in $\Us$ are in $\Bs_{n,j}$. The numbers $N_{l+2}(g)$, $l\le k-2$, are bounded for $g\in\Us$. So for the partners $(S',g')$ of smooth $g\in\Us$ as in the definition of $\Bs_{n,j}$ the derivatives of $K_{g'}$ of order at most $k-2$ have a common bound, and in harmonic coordinates these metrics are bounded in $C^{k-1,1/2}$. By Cheeger's argument they are, together with all their limits in $C^{k-1}$, a compact family $\Ms$. Every $g\in\Us$ is a limit in $C^k$ of smooth metrics in $\Us$. So $g$ has a partner in $\Ms$ with $\dGH\ge\frac1j$, and $\Us\subset\Bs(\Ms,\frac1j)$, in contradiction to Proposition~\ref{core}.
+\end{proof}
+
+\paragraph{The plan for Proposition \ref{core}.} A partner $(S',g')$ of $g$ is called a \emph{marked partner} if $g$ and $g'$ have the same marked length spectrum. We suppose that there is a ball $\Us\subset\Vs\cap C^k$ for the norm of $C^k$ with $\Us\subset\Bs(\Ms,\varrho_0)$, and we show:
+\begin{equation}\label{plan}
+   \text{\emph{there is a metric $g_*\in\Us$ with a marked partner $(M,g')\in\Ms$ that has $\dGH\ge\varrho_0$ from $(S,g_*)$.}}
+\end{equation}
+\emph{This is a contradiction}, because by the theorem of Otal \cite{O} and Croke \cite{Cr} a marked partner of $g_*$ is isometric to $(S,g_*)$, and $\varrho_0>0$. (The theorem is usually stated for smooth metrics. The proof of Otal uses the Liouville currents, the angles between geodesics, and the theorem of Gauss and Bonnet for geodesic triangles, and for this it is enough that the metrics are of class $C^3$.) (If one of the surfaces is not orientable, we use the theorem for a finite covering that is normal and orientable on both sides. The isometry of the universal coverings that belongs to an isomorphism of the fundamental groups is unique. So it is equivariant for the whole groups.)
+
+\emph{Constants.} $C,C_2,C_3$ are large and $c,c_1,c_3$ are small positive constants that do not depend on the metrics, points, times and lengths that occur, but may depend on $k$, $\Ms$ and $\Us$. \emph{The constants $a_0,c_*,C_*,B,B_1,C_1,C_4$ depend only on $J$ and $h$, and not on $k$, $\Ms$ and $\Us$.} The numbers $k_0$ and $\Vs$ depend only on $J$ and $h$.
+
+For a tensor $f$ of degree two and a closed geodesic $c$ we write $I_f(c)=\int_cf(\dot c,\dot c)\,dt$, where $c$ is parametrized by arc length.
+
+\section{A finite Livshits theorem and a stability estimate}\label{seclivshits}
+
+In this section $\Ms$ is a compact family, as in Section~\ref{secred}. So we have metrics of class $C^{k-1}$, and all constants are uniform on $\Ms$. They depend only on $J$, on bounds for the diameter and the injectivity radius, and on bounds for finitely many derivatives. The first theorem of Livshits type that uses only closed orbits of a bounded length is due to S.~Katok \cite{Ka}. Gou\"ezel and Lefeuvre \cite{GoL} proved one for all Anosov flows and H\"older functions, and DeWitt, Durham, Marshall Reber and O'Hare one for small integrals, with an error that decreases exponentially in the length and improves with the regularity of the function, see \cite[Theorem~D]{DDRO} and the references there. Here we need a version in which the constants are uniform on $\Ms$ and the exponents depend only on $J$, with a solution that is Lipschitz. So we give a proof. The improvement with the regularity comes from an interpolation in Proposition~\ref{stability}.
+
+Let $(M,g')\in\Ms$, $\Gamma'=\pi_1(M)$, let $SM$ be the unit tangent bundle, $X$ the geodesic field on $SM$, $\phi_t$ its flow and $\widetilde M$ the universal covering. Distances and norms on $M$ and $SM$ are those of $g'$, and $L(c)=L_{g'}(c)$ is the length of a closed geodesic $c$, which we also consider as a closed orbit in $SM$. For $v\in S\widetilde M$ let $v_\pm\in\partial\widetilde M$ be the ends of its geodesic. Two vectors with $v_+=w_+$ whose base points lie on one horosphere about $v_+$ satisfy $d(\phi_tv,\phi_tw)\le Ce^{-t/\sqrt J}d(v,w)$ for $t\ge0$ and $d(v,w)\le1$.
+
+\emph{The local product structure.} There are $c_1>0$ and $C$ with the following property. For $v,v'\in S\widetilde M$ with $d(v,v')\le c_1$ let $w$ be the vector on the geodesic from $v'_-$ to $v_+$ whose base point lies on the horosphere about $v_+$ through the base point of $v$, and let $s$ be the number for which the base points of $w$ and $\phi_sv'$ lie on one horosphere about $v'_-$. Then
+\begin{equation}\label{product}
+      d(v,w)+|s|+d(w,\phi_sv')\le C\,d(v,v') .
+\end{equation}
+Indeed $w$ is the intersection of the strong stable leaf of $v$ with the weak unstable leaf of $v'$. The leaves are submanifolds of class $C^2$ with uniform bounds. Their tangent spaces depend continuously on the point, with one modulus of continuity on $\Ms$, and the two families are transversal with an angle that is bounded from below. So near $v$ the two leaves are graphs over a fixed line and a fixed plane that are transversal, with small slopes, and the second one has distance at most $d(v,v')$ from $v$. This gives the bound for $d(v,w)$. The other two bounds follow in the weak unstable leaf of $v'$, which contains $w$ and the orbit of $v'$.
+
+\begin{lemma}\label{livshits}
+There are $a_0>0$ that depends only on $J$, and $C$, such that for every $(M,g')\in\Ms$, every function $F$ on $SM$ with $\|F\|_{C^1}\le1$, all $R\ge1$ and $0<\epsilon\le1$ the following holds. If $|\int_cF|\le\epsilon L(c)$ for all closed orbits $c$ of length at most $R$, then there is a Lipschitz function $u$ on $SM$ that is differentiable along the flow, with
+\[
+     |u|\le C,\qquad|u(v)-u(v')|\le C\,d(v,v'),\qquad|Xu-F|\le C\big(\epsilon R+e^{-a_0R}\big).
+\]
+\end{lemma}
+\begin{proof}
+We may assume that $R$ is large and $\epsilon R\le1$. Let $a\in\Gamma'$ belong to a shortest closed geodesic, let $a_\pm\in\partial\widetilde M$ be the attracting and the repelling fixed point of $a$, and $\alpha$ the curve of velocity vectors of its axis, from $a_-$ to $a_+$. We subtract the mean of $F$ on $\alpha/\langle a\rangle$. It is at most $\epsilon$, and we may neglect this change. So there is a function $u_0$ on $\alpha$, invariant under $a$, with $Xu_0=F$ and $|u_0|\le C$.
+
+\emph{1. Two primitives.} Let $v_-=\gamma a_-$, $\gamma\in\Gamma'$. For $s\in\R$ let $w_s\in\gamma\alpha$ be the vector whose base point lies on the same horosphere about $v_-$ as the one of $\phi_sv$. So $w_s=\phi_sw_0$ and $d(\phi_sv,w_s)\to0$ exponentially for $s\to-\infty$. Let
+\[
+     u^-(v)=\int_{-\infty}^0\big(F(\phi_sv)-F(w_s)\big)ds+u_0(\gamma^{-1}w_0).
+\]
+This does not depend on the choice of $\gamma$, it is invariant under $\Gamma'$, and $Xu^-=F$ along the orbit of $v$. In the same way, for $v_+=\gamma a_+$, let $u^+(v)=-\int_0^\infty(F(\phi_sv)-F(w_s))ds+u_0(\gamma^{-1}w_0)$, now with horospheres about $v_+$. If $v_+=v'_+$ and the base points lie on one horosphere about $v_+$, then $|u^+(v)-u^+(v')|\le Cd(v,v')$ for $d(v,v')\le1$, and similarly for $u^-$.
+
+\emph{2. The set $\Hs$.} For $\rho,D>0$ let $\Hs_{\rho,D}$ be the set of all $v\in S\widetilde M$ with $v_-=\gamma_1a_-$, $v_+=\gamma_2a_+$, $\gamma_i\in\Gamma'$, for which the base points of $\phi_{-s_1}v$ and $\phi_{s_2}v$ have distance at most $D$ from the axes of $\gamma_1a\gamma_1^{-1}$ and $\gamma_2a\gamma_2^{-1}$, for some $s_1,s_2\in[0,\rho]$. \emph{For $v\in\Hs_{\rho,D}$ and $4\rho\le R$ we have}
+\begin{equation}\label{upum}
+     |u^+(v)-u^-(v)|\le C_D\big(\epsilon R+e^{-cR}\big),
+\end{equation}
+where $c>0$, here and in the following steps, depends only on $J$. Let $w_*\in\alpha$ be fixed. For integers $m_1,m_2$ let $\tau_1$ be the time such that the vector $w_{-\tau_1}$ that belongs to $v$ and $v_-$ is $\gamma_1a^{-m_1}w_*$, and $\tau_2$ the time such that the vector $w_{\tau_2}$ that belongs to $v$ and $v_+$ is $\gamma_2a^{m_2}w_*$. We choose $m_1,m_2$ such that $\tau_1,\tau_2$ differ from $\frac38R$ by a bounded amount. Then $\phi_{-\tau_1}v$ and $\gamma_1a^{-m_1}w_*$, and also $\phi_{\tau_2}v$ and $\gamma_2a^{m_2}w_*$, have a distance of at most $C_De^{-c R}$, since the geodesic of $v$ has been close to the axes for a time of at least $\frac18R-C_D$. The element $\delta=\gamma_2a^{m_1+m_2}\gamma_1^{-1}$ maps $\gamma_1a^{-m_1}w_*$ to $\gamma_2a^{m_2}w_*$. By the closing lemma the closed geodesic $c$ of $\delta$ follows the orbit of $v$ from the time $-\tau_1$ to the time $\tau_2$ with an error of at most $C_De^{-cR}$, and its length is at most $R$. So
+\[
+\begin{aligned}
+   \int_cF+O(e^{-cR})=\int_{-\tau_1}^{\tau_2}F(\phi_sv)ds&=\big(u^-(v)-u^-(\phi_{-\tau_1}v)\big)+\big(u^+(\phi_{\tau_2}v)-u^+(v)\big)\\
+   &=u^-(v)-u^+(v)+O(e^{-cR}),
+\end{aligned}
+\]
+because $u^-(\phi_{-\tau_1}v)$ and $u^+(\phi_{\tau_2}v)$ are both equal to $u_0(w_*)+O(e^{-cR})$. This proves (\ref{upum}).
+
+\emph{3. Density.} There is $D$ such that for every $v\in S\widetilde M$ and $\rho\ge1$ there is $\hat v\in\Hs_{\rho,D}$ with $d(v,\hat v)\le Ce^{-c\rho}$. Indeed $\Gamma'a_-$ and $\Gamma'a_+$ are dense in $\partial\widetilde M$, and $\Gamma'$ is cocompact. We fix a point $o\in\widetilde M$. So there is a finite set $E\subset\Gamma'$ such that for every $q\in\widetilde M$ and every $\xi\in\partial\widetilde M$ there are $\gamma\in\Gamma'$ with $d(\gamma o,q)\le C$ and $e\in E$ for which the angle at $q$ between $\gamma ea_-$ and $\xi$ is less than $\frac\pi4$. We use this for $\xi=v_-$ and for the base point $q$ of $\phi_{-\rho+C}v$, and in the same way for $v_+$. The geodesic from $\gamma_1a_-$ to $\gamma_2a_+$ then passes at a bounded distance from both points $q$, and it is close to the geodesic of $v$ near $v$. Since $\Ms$ is compact, $D$ and $C$ can be chosen uniformly on $\Ms$: near each element of $\Ms$ only finitely many classes $a$ occur, and the ends at infinity depend continuously on the metric.
+
+\emph{4. Differences.} Let $v,v'\in\Hs_{\rho,D}$, $d(v,v')\le c_1$, and let $w$ and $s$ be as in (\ref{product}). Let also $4(\rho+1)\le R$. We have $w\in\Hs_{\rho+1,D+C}$, since the geodesic of $w$ is close to the one of $v$ in the future and to the one of $v'$ in the past. By (\ref{upum}) we may replace $u^-$ by $u^+$ at $v$ and at $w$. By step 1 $|u^+(v)-u^+(w)|\le Cd(v,w)$ and $|u^-(w)-u^-(\phi_sv')|\le Cd(w,\phi_sv')$, and $|u^-(\phi_sv')-u^-(v')|\le2|s|$. So by (\ref{product})
+\begin{equation}\label{hoelder}
+   |u^-(v)-u^-(v')|\le C\,d(v,v')+\theta_1,\qquad\theta_1=C\big(\epsilon R+e^{-cR}\big)\le C .
+\end{equation}
+
+\emph{5. The function $u$.} Let $\rho=\frac R8$. We have $\phi_s(\Hs_{\rho,D})\subset\Hs_{\rho+1,D}$ for $|s|\le1$, because the distance from an axis decreases along a geodesic that tends to an end of the axis. So (\ref{hoelder}) holds on the image $\Hs$ of $\Hs_{\rho+1,D}$ in $SM$. This set is $Ce^{-cR}$-dense. Since $SM$ is compact and connected, two points of $\Hs$ can be joined by a chain of a bounded number of points of $\Hs$ with steps less than $c_1$, so the oscillation of $u^-$ on $\Hs$ is bounded, and after the addition of a constant $|u^-|\le C$. Let
+\[
+     \tilde u(v)=\inf_{z\in\Hs}\big(u^-(z)+C_2\,d(v,z)\big)
+\]
+with a large constant $C_2$. Then $|\tilde u|\le C$, $\tilde u$ is Lipschitz with the constant $C_2$, and $|\tilde u-u^-|\le\theta_1$ on $\Hs$. For $v\in SM$ there is $z$ in the image of $\Hs_{\rho,D}$ with $d(v,z)\le Ce^{-cR}$, and $u^-(\phi_1z)-u^-(z)=\int_0^1F(\phi_sz)\,ds$. So
+\[
+      r(v)=\tilde u(\phi_1v)-\tilde u(v)-\int_0^1F(\phi_sv)\,ds
+\]
+satisfies $|r|\le C(\epsilon R+e^{-cR})$. The function $u(v)=\int_0^1\big(\tilde u(\phi_sv)-\int_0^sF(\phi_\tau v)\,d\tau\big)ds$ is bounded and Lipschitz with a constant $C$, and it satisfies
+\[
+     Xu(v)=\tilde u(\phi_1v)-\tilde u(v)-\int_0^1\big(F(\phi_sv)-F(v)\big)ds=F(v)+r(v) .
+\]
+All numbers $c$ in the exponents depend only on $J$, because they come only from the bounds for the curvature. We take for $a_0$ the smallest one of them.
+\end{proof}
+
+\paragraph{Two facts on small changes of the metric.} For a metric $g'$ let $\delta_{g'}f$ be the divergence of a symmetric tensor $f$ of degree two. If it is zero, then $f$ is called \emph{solenoidal}. Let $(M,g')\in\Ms$.
+\begin{itemize}
+\item[(F1)] Let $2\le i\le k-3$ and $b=\frac12$. If $g''$ is a metric of class $C^{i,b}$ that is close to $g'$ in $C^{2,b}$, then there is exactly one diffeomorphism $\psi$ close to the identity in $C^{3,b}$ with $\delta_{g'}(\psi^*g''-g')=0$. If $g''$ is close to $g'$ in $C^{i,b}$, then $\psi$ is close to the identity in $C^{i+1,b}$, and $\|\psi^*g''-g'\|_{C^{i,b}}\le C\|g''-g'\|_{C^{i,b}}$. This is well known, see \cite[Theorem~2.1]{CDS} and \cite[Lemma~2.4]{GKL}, but our range of $i$ goes a little beyond the statements there. We write the equation for $\chi=\psi^{-1}$ as $\delta_{\chi^*g'}g''=0$. Then the derivative with respect to $\chi$ falls on $g'$, which is of class $C^{k-1}$. The equation is a quasilinear elliptic system for $\chi$, whose linearization at $\chi=\mathrm{id}$, $g''=g'$ is up to a constant factor $\delta_{g'}D_{g'}$ with the symmetrized covariant derivative $D_{g'}$ of one-forms. It is invertible, since there are no Killing fields in negative curvature. So the claim follows from the implicit function theorem and the estimates of Schauder, with uniform constants on $\Ms$.
+\item[(F2)] There are $\eta_0>0$ and $C$ such that for a tensor $f$ with $\|f\|_{C^1}\le\eta_0$ and all $c\in\Cs(M)$
+\[
+     \big|L_{g'+f}(c)-L_{g'}(c)-\tfrac12I_f(c)\big|\le C\|f\|^2_{C^1}L_{g'}(c) .
+\]
+\end{itemize}
+(F2) is elementary. Let $\gamma_0$ and $\gamma_1$ be the closed geodesics of $g'$ and $g'+f$ in the class $c$, and $l_0,l_1$ their lengths for their own metrics. The length of $\gamma_0$ for $g'+f$ is $\int\sqrt{1+f(\dot \gamma_0,\dot \gamma_0)}\,dt$, so $l_1\le l_0+\frac12I_f(\gamma_0)$. The length of $\gamma_1$ for $g'$ is at most $l_1-\frac12\int f(\dot \gamma_1,\dot \gamma_1)$, with the arc length of $g'+f$, so $l_0\le l_1-\frac12\int f(\dot \gamma_1,\dot \gamma_1)$. The curve $\gamma_1$ has geodesic curvature at most $C\|f\|_{C^1}$ for $g'$, so it follows $\gamma_0$ with an error of at most $C\|f\|_{C^1}$ in position and direction. Hence the two integrals of $f$ differ by at most $C\|f\|^2_{C^1}l_0$. This needs only bounds in $C^3$. So (F2) is also true, with one constant, for the metrics $g_\xi$ on $S$ in the next section.
+
+\begin{proposition}\label{stability}
+There are $C_*,c_*>0$ that depend only on $J$, and, if $k>C_*$, a number $C$, such that for all $(M,g')\in\Ms$, all solenoidal tensors $f$ on $M$, all $R\ge1$, $\epsilon>0$ and $H>0$ with $\|f\|_{C^{k-3}}\le H$ we have: if $|I_f(c)|\le\epsilon L(c)$ for all closed geodesics $c$ with $L(c)\le R$, then
+\[
+   \|f\|_{C^1}\le C\,H^{C_*/k}\,(\epsilon R)^{1-C_*/k}+C\,H\,e^{-c_*kR} .
+\]
+\end{proposition}
+\begin{proof}
+Let $m=\|f\|_{C^1}>0$. If $\epsilon>Cm$, then $m\le\epsilon R$ and $m\le CH$, and the claim is clear. Otherwise we apply Lemma~\ref{livshits} to $F(v)=f(v,v)/(Cm)$. Let $\theta=\frac{\epsilon R}m+e^{-a_0R}$. There is a Lipschitz function $w$ with $|w|\le C$, with the Lipschitz constant $C$ and with $|Xw-F|\le C\theta$. \emph{We show}
+\begin{equation}\label{l2}
+     \|f\|_{L^2}\le C\,m\,\theta^{1/2} .
+\end{equation}
+We may suppose that $\theta$ is small. We may also suppose that $M$ is oriented. Otherwise we take the orientable covering of degree two with the lifts of $g'$ and $f$. Its closed geodesics of length at most $R$ are mapped to closed geodesics of $M$ of the same length.
+
+\emph{1. Fourier series on the circles} \cite{GK}. For $j\in\Z$ let $\Omega_j$ be the space of all functions on $SM$ that are multiplied with $e^{ij\alpha}$ if the unit vector is turned by the angle $\alpha$. Every function $w$ in the Sobolev space $H^1(SM)$ is the sum of its components $w_j\in\Omega_j$, which are in $H^1(SM)$, and $X=\eta_++\eta_-$ with first order operators $\eta_\pm$ that map $\Omega_j\cap H^1(SM)$ to functions of degree $j\pm1$ in $L^2(SM)$ and satisfy $\eta_+^*=-\eta_-$ in $L^2(SM)$ and, on functions of class $C^2$ in $\Omega_j$, $[\eta_+,\eta_-]=-\frac j2K$. Hence for $j\ge0$
+\begin{equation}\label{energy}
+     \|\eta_+w_j\|^2=\|\eta_-w_j\|^2-\frac j2\int K|w_j|^2\ \ge\ \|\eta_-w_j\|^2
+\end{equation}
+with the norms of $L^2(SM)$. For functions in $H^1(SM)$ this follows by approximation. A Lipschitz function is in $H^1(SM)$.
+
+\emph{2. The components of high degree are small.} Let $e=Xw-F$ and $\tau=\|e\|\le C\theta$. We have $F=F_{-2}+F_0+F_2$, since $F$ is a quadratic form on each circle. So for $j\ge3$ the component of degree $j$ of $Xw$ is $\eta_+w_{j-1}+\eta_-w_{j+1}=e_j$. For $j\ge2$ let $A_j=\|\eta_+w_j\|$. By (\ref{energy}) $A_{j+2}\ge\|\eta_-w_{j+2}\|\ge A_j-\|e_{j+1}\|$, and hence $A_{j+2l}\ge A_j-\sqrt l\,\tau$ for all $l\ge0$. On the other hand $\sum_jA_j^2\le\|\eta_+w\|^2\le C$, since $w$ is bounded and Lipschitz with the constant $C$. So for all $N\in\N$ either $A_j\le\sqrt N\,\tau$ or $N(A_j-\sqrt N\,\tau)^2\le C$. With $N$ near $\frac1\tau$ we get $A_j\le C\tau^{1/2}$ for all $j\ge2$, and $\|\eta_-w_j\|\le C\tau^{1/2}$ as well.
+
+\emph{3. The tensor is almost a potential.} The component of degree two of $F$ is $\eta_+w_1+\eta_-w_3-e_2$, and the one of degree zero is $\eta_+w_{-1}+\eta_-w_1-e_0$. Since $w$ and $F$ are real, $w_{-j}$ and $F_{-j}$ are the conjugates of $w_j$ and $F_j$. So by 2
+\[
+      \|F-X(w_1+w_{-1})\|\le C\tau^{1/2}.
+\]
+The function $w_1+w_{-1}$ is linear on the circles, so $w_1(v)+w_{-1}(v)=p(v)$ with a one-form $p$ of class $H^1$, and $X(w_1+w_{-1})(v)=(D_{g'}p)(v,v)$. Let $f_0=\frac f{Cm}-D_{g'}p$. On each tangent plane the $L^2$ norm of $v\mapsto f_0(v,v)$ on the circle is equivalent to the norm of the symmetric tensor $f_0$. So $\|f_0\|_{L^2}\le C\tau^{1/2}$. Since $f$ is solenoidal, it is orthogonal to $D_{g'}p$ in $L^2$. Hence $\frac1{Cm}\|f\|_{L^2}^2=\langle f,f_0\rangle\le C\|f\|_{L^2}\tau^{1/2}$. This is (\ref{l2}).
+
+\emph{4. Interpolation.} Since $k-3\ge\frac k2$, we have with a fixed number $\bar C$
+\[
+     m\le C\|f\|_{L^2}^{1-q}H^{q}\le C\big(m\,\theta^{1/2}\big)^{1-q}H^q,\qquad q=\frac{\bar C}k .
+\]
+If $\frac{\epsilon R}m\ge e^{-a_0R}$, then $m^{(1+q)/2}\le C(\epsilon R)^{(1-q)/2}H^q$. This gives the first term, with the exponents $\frac{1-q}{1+q}$ and $\frac{2q}{1+q}$, whose sum is one and of which the second one is at most $\frac{C_*}k$. (Since we may suppose that $\epsilon R\le m\le CH$, we may replace it by $\frac{C_*}k$.) Otherwise $m^q\le Ce^{-a_0(1-q)R/2}H^q$, so $m\le CHe^{-a_0(1-q)R/(2q)}$, and this is the second term.
+\end{proof}
+
+\section{Gaps}\label{secgaps}
+
+Let $h$ and $J$ be as in Proposition~\ref{core}. Suppose that $\Us\subset\Bs(\Ms,\varrho_0)$ is a ball in $\Vs\cap C^k$ for the norm of $C^k$. We may assume that its centre is a smooth metric $g_1$.
+
+Let $e_j$, $j\in\N$, be the functions on $S$ in \cite[Lemma~3.1]{DK}: products of fixed cut-off functions with trigonometric functions in the charts of an atlas. Their frequencies $\nu_j\ge1$ satisfy $\#\{j:\nu_j\le\nu\}\le C\nu^2$ and $\|e_j\|_{C^i}\le C_i\nu_j^i$. We write a smooth function $\varphi$ on $S$ as a sum of functions with supports in the charts, with a partition of unity, expand each of them in a Fourier series, and multiply this series with the cut-off function of the chart, which is one on the support. So $\varphi$ is a series
+\begin{equation}\label{series}
+    \varphi=\sum_jb_je_j,\qquad|b_j|\le C_Q\,\nu_j^{-Q}\|\varphi\|_{C^Q}\quad\text{for every }Q .
+\end{equation}
+Let $\Omega=[-1,1]^{\N}$ with the product $\Pm$ of the normalized Lebesgue measures, and
+\[
+      u_\xi=\epsilon_0\sum_j\nu_j^{-(k+4)}\xi_je_j,\qquad g_\xi=g_1+\big((1+u_\xi)^{-1}-1\big)h,\qquad\xi\in\Omega .
+\]
+The map $\xi\mapsto g_\xi$ into the metrics of class $C^k$ is continuous for the product topology, and for small $\epsilon_0$ all $g_\xi$ are in $\Us$. By \cite[Proposition~3.5]{DK} there are $B\ge1$ and the neighbourhood $\Vs$ of $h$ in the $C^3$ topology, which do not depend on $k$ and $\Us$, such that for any two different classes $c_1,c_2\in\Cs(S)$ whose lengths are at most $R$ for all $\xi$
+\[
+     \Pm\big(|L_{g_\xi}(c_1)-L_{g_\xi}(c_2)|<s\big)\le C\,s\,e^{B\sqrt k\,R},\qquad s>0 .
+\]
+(There this is stated for powers of two different closed geodesics. For two powers of one geodesic the difference of the lengths is at least $c$.) The metrics $g_\xi$ are all close to each other, so the lengths of a class for two of them have a ratio of at most two. The number of classes with lengths at most $R$ for one of them is at most $Ce^{CR}$, where the constant in the exponent does not depend on $k$. Let
+\[
+     \Delta(\xi)=\inf\big\{|L_{g_\xi}(c_1)-L_{g_\xi}(c_2)|\,e^{B_1\sqrt k\max(L_{g_\xi}(c_1),L_{g_\xi}(c_2))}:c_1\ne c_2\in\Cs(S)\big\} .
+\]
+If $B_1$ is a sufficiently large multiple of $B$, then a sum over $R\in\N$ gives
+\begin{equation}\label{gapprob}
+        \Pm(\Delta<s)\le C\,s\qquad\text{for all }s>0 .
+\end{equation}
+So for almost all $\xi$ we have $\Delta(\xi)>0$, and then different classes have different lengths for $g_\xi$.
+
+\section{Partners}\label{secpartners}
+
+For $\xi\in\Omega$ let $P(\xi)$ be the set of all partners $(S',g')\in\Ms$ of $g_\xi$ with $\dGH\ge\varrho_0$ from $(S,g_\xi)$. Since $g_\xi\in\Us\subset\Bs(\Ms,\varrho_0)$, this set is not empty. If $\xi_i\to\xi$ and $p_i\in P(\xi_i)$, then a subsequence of the $p_i$ converges to an element of $P(\xi)$, by the remarks in Section~\ref{secred}. For every $(S',g')\in P(\xi)$ there are maps $\Cs(S')\to\Cs(S)$ that preserve the lengths. If $\Delta(\xi)>0$, then there is exactly one such map, it is surjective, and we denote it by $\kappa_{g'}$.
+
+We fix a large number $C_3$. For $p_1,p_2\in\Ms$ let $\dist(p_1,p_2)$ be the infimum of the numbers $\|f\|_{C^1}$, where $g'$ is a metric in the class $p_1$ (which we use for the norms), $f$ is solenoidal for $g'$ with $\|f\|_{C^{k-3}}\le C_3$, and $g'+f$ is in the class $p_2$, and $\infty$, if there is no such $f$. By (F1) with $i=k-3$ and compactness, if $C_3$ is large, $\dist(p_i,p)\to0$ and $\dist(p,p_i)\to0$ for $p_i\to p$.
+
+\begin{lemma}\label{close}
+There are $c_3>0$ and $C$, and $C_1$ that depends only on $J$ and $h$, with the following property, if $k\ge k_0$. Let $\xi,\eta\in\Omega$, $\|g_\xi-g_\eta\|_{C^1}\le t$, $\Delta(\xi)>0$, $p_1\in P(\xi)$ and $p_2\in P(\eta)$. Let $g'$, $f$ be as in the definition of $\dist(p_1,p_2)$, $g''=g'+f$ and $m=\|f\|_{C^1}$. If $t+m\le c_3\Delta(\xi)^2$, then
+\begin{itemize}
+\item[{\rm(a)}] all maps $\kappa_{g''}:\Cs(S')\to\Cs(S)$ that preserve the lengths for $g''$ and $g_\eta$ are equal to $\kappa_{g'}$ on all classes with $L_{g'}(c')\le R=\frac1{4B_1\sqrt k}\log\frac1{t+m}$,
+\item[{\rm(b)}] $m\le C\,t^{1-C_1/k}$. In particular $p_1=p_2$, if $\xi=\eta$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) Let $L_{g'}(c')\le R$, $c_1=\kappa_{g'}(c')$ and $c_2=\kappa_{g''}(c')$. The lengths of $c'$ for $g'$ and $g''$ differ by at most $CmR$, and the lengths of $c_2$ for $g_\xi$ and $g_\eta$ by at most $CtR$. So $|L_{g_\xi}(c_1)-L_{g_\xi}(c_2)|\le C(t+m)R$, and the lengths are at most $R+1$. If $c_1\ne c_2$, then the left side is at least $\Delta(\xi)e^{-B_1\sqrt k(R+1)}\ge c\,(t+m)^{1/4}(t+m)^{1/2}$. This is false, if $t+m$ is small, and it is small if $c_3$ is small, since $\Delta\le C$.
+
+(b) For $L_{g'}(c')\le R$ and $c=\kappa_{g'}(c')$ we have by (F2)
+\[
+    \tfrac12I_f(c')=L_{g''}(c')-L_{g'}(c')+O(m^2R)=L_{g_\eta}(c)-L_{g_\xi}(c)+O(m^2)L_{g'}(c')=O(t+m^2)L_{g'}(c').
+\]
+Since $\|f\|_{C^{k-3}}\le C_3$, Proposition~\ref{stability} gives
+\[
+      m\le C\big((t+m^2)R\big)^{1-C_*/k}+C(t+m)^{c_*\sqrt k/(4B_1)} .
+\]
+Let $k_0$ be so large that $c_*\sqrt{k_0}\ge8B_1$ and $C_*/k_0\le\frac1{16}$. Then the last term is at most $C(t+m)^2$, and $(m^2R)^{1-C_*/k}\le Cm^{3/2}$, because $R\le C\log\frac1m$. Since $m$ is small, the terms with $m$ on the right side can be absorbed. So $m\le C(tR)^{1-C_*/k}+Ct^2\le Ct^{1-2C_*/k}$.
+\end{proof}
+
+For $\xi=\eta$ the lemma says that two different elements of $P(\xi)$ have $\dist\ge c_3\Delta(\xi)^2$. Since $P(\xi)$ is compact, it is finite for almost every $\xi$. Let $n(\xi)\in\{1,2,\dots,\infty\}$ be the number of its elements. This is a Borel function: for $\rho>0$ the set of all $\xi$ for which $P(\xi)$ contains $i$ elements with mutual distance at least $\rho$, for a fixed metric of the compact space $\Ms$, is closed.
+
+\paragraph{Partners survive.} Let $q$ be the essential infimum of $n$ on $\Omega$. Then \emph{$n\ge q$ almost everywhere, and $n=q$ on a set of positive measure.}
+
+For $j\in\N$ let $\mathbf 1_j$ be the $j$-th unit vector. For $\xi\in\Omega$ let $s_j=-1$ if $\xi_j\ge0$ and $s_j=1$ if $\xi_j<0$. So $\xi+ts_j\mathbf 1_j\in\Omega$ for $0\le t\le1$.
+
+\begin{lemma}\label{goodpoint}
+There is $\xi_*\in\Omega$ with $\Delta(\xi_*)>0$, $n(\xi_*)=q$ and the following property. There is $t_0>0$ such that for all $j\in\N$ and all $t\in\{2^{-i}:i\in\N\}$ with $t\le\min(t_0,\nu_j^{-12})$ the point $\eta=\xi_*+ts_j\mathbf 1_j$ satisfies: for each of the $q$ elements $p$ of $P(\xi_*)$ there is exactly one $p_\eta\in P(\eta)$ with $\dist(p,p_\eta)\le C\,t^{1-C_1/k}$.
+\end{lemma}
+\begin{proof}
+For fixed $j$ and $t$ the map $\xi\mapsto\xi+ts_j\mathbf 1_j$ is a translation on each of two halves of $\Omega$. So the preimage of a set of measure $s$ has measure at most $2s$. By (\ref{gapprob}) the set of all $\xi$ with $\Delta(\xi+ts_j\mathbf 1_j)<t^{1/4}$ has measure at most $Ct^{1/4}$. The sum of $t^{1/4}$ over all $j$ and all $t=2^{-i}\le\nu_j^{-12}$ is at most $C\sum_j\nu_j^{-3}<\infty$. By the lemma of Borel and Cantelli for almost every $\xi$ there are only finitely many such pairs $(j,t)$ with $\Delta(\xi+ts_j\mathbf 1_j)<t^{1/4}$. Also, for almost every $\xi$, we have $n(\xi+ts_j\mathbf 1_j)\ge q$ for all these countably many $(j,t)$. We choose $\xi_*$ with $n(\xi_*)=q$ and $\Delta(\xi_*)>0$ that has these properties. If $t_0$ is small, then for $\eta=\xi_*+ts_j\mathbf 1_j$ with $t\le t_0$ we have $\Delta(\eta)\ge t^{1/4}$ and $n(\eta)\ge q$.
+
+Since $\xi_*$ is fixed and $\|g_\eta-g_{\xi_*}\|_{C^1}\le Ct$, every element of $P(\eta)$ has, for small $t_0$, a distance $\dist$ less than $\frac12c_3\Delta(\xi_*)^2$ from one of the $q$ elements of $P(\xi_*)$. Otherwise there would be a sequence of points $\eta$ with $t\to0$ and elements of $P(\eta)$ which converge to an element of $P(\xi_*)$, a contradiction. By Lemma~\ref{close} this distance is at most $Ct^{1-C_1/k}$. Suppose that two different elements $p_2,p_3$ of $P(\eta)$ are close to the same element $p$. For $t_0\to0$ they converge to $p$ in the topology of $C^{k-1}$. So by (F1) the tensors $f_2,f_3$ that belong to $p_2,p_3$ can be chosen small in $C^{k-3,b}$, and by Lemma~\ref{close}(b) their norms in $C^1$ are at most $Ct^{1-C_1/k}$, hence those in $C^{2,b}$ at most $Ct^{3/4}$ by interpolation. Now (F1) with $g'+f_2$ in place of $g'$ (this metric is isometric to an element of $\Ms$, with a diffeomorphism that is bounded in $C^{k-2,b}$, so the constants are uniform) gives $\dist(p_2,p_3)\le Ct^{3/4}$, and this is less than $c_3\Delta(\eta)^2$, since $\Delta(\eta)^2\ge t^{1/2}$. This contradicts Lemma~\ref{close} for $\eta$. So every element of $P(\xi_*)$ is close to at most one element of $P(\eta)$. Since $n(\eta)\ge q$, there is exactly one.
+\end{proof}
+
+\section{The derivative}\label{secT}
+
+Let $\xi_*$ be as in Lemma~\ref{goodpoint}, $g_*=g_{\xi_*}$, and $(M,g')\in P(\xi_*)$. Let $\kappa=\kappa_{g'}:\Cs(M)\to\Cs(S)$ be the map that preserves the lengths. We put $\hat g=(1+u_{\xi_*})^{-2}h$, so
+\[
+     \frac{\partial g_\xi}{\partial\xi_j}\Big|_{\xi_*}=-\epsilon_0\,\nu_j^{-(k+4)}\,e_j\,\hat g .
+\]
+
+\begin{proposition}\label{T}
+There are $Q\in\N$ and a linear map $T$ from $C^\infty(S)$ into the tensors of degree two and of class $C^3$ on $M$, such that for all $\varphi\in C^\infty(S)$
+\[
+      \|T\varphi\|_{C^3}\le C\|\varphi\|_{C^Q},\qquad I_{T\varphi}(c')=I_{\varphi\hat g}(\kappa(c'))\quad\text{for all }c'\in\Cs(M) .
+\]
+\end{proposition}
+\begin{proof}
+Fix $j$ and let $h_j=s_j\frac{\partial g_\xi}{\partial\xi_j}|_{\xi_*}$. For $t$ as in Lemma~\ref{goodpoint} let $g'+f_t$ with a solenoidal $f_t$ be the metric in the class $p_\eta$, $\eta=\xi_*+ts_j\mathbf 1_j$, that is close to $g'$, such that $\|f_t\|_{C^1}$ is at most twice the distance $\dist$. So $\|f_t\|_{C^1}\le Ct^{1-C_1/k}$ and $\|f_t\|_{C^{k-3}}\le C$. Let $q_t=f_t/t$. By Lemma~\ref{close}(a) and (F2), for all $c'$ with $L(c')\le R_t=\frac1{8B_1\sqrt k}\log\frac1t$ (and small $t$)
+\[
+   \tfrac12I_{f_t}(c')=L_{g_\eta}(\kappa(c'))-L_{g_*}(\kappa(c'))+O(t^{2-2C_1/k})L(c')=\tfrac t2I_{h_j}(\kappa(c'))+O(t^{3/2})L(c') .
+\]
+So $|I_{q_t}(c')-I_{h_j}(\kappa(c'))|\le Ct^{1/2}L(c')$ if $L(c')\le R_t$. We compare $t$ and $\frac t2$. The tensor $f=q_t-q_{t/2}$ is solenoidal, $|I_f(c')|\le Ct^{1/2}L(c')$ for $L(c')\le R_t$, and $\|f\|_{C^{k-3}}\le\frac Ct$. Proposition~\ref{stability} gives
+\[
+   \|q_t-q_{t/2}\|_{C^1}\le Ct^{-C_*/k}\big(t^{1/2}R_t\big)^{1-C_*/k}+Ct^{-1+c_*\sqrt k/(8B_1)}\le Ct^{1/4},
+\]
+if $k_0$ is large. By interpolation between $C^1$ and $C^{k-3}$ we get $\|q_t-q_{t/2}\|_{C^3}\le Ct^{1/8}$. So $q_t$ converges in $C^3$ for $t=2^{-i}\to0$ to a tensor $q^{(j)}$ with $I_{q^{(j)}}(c')=I_{h_j}(\kappa(c'))$ for all $c'$. For the largest $t\le\min(t_0,\nu_j^{-12})$ of this form we have, again by interpolation, $\|q_t\|_{C^3}\le Ct^{-1}t^{1-C_4/k}\le C\nu_j$, where $C_4$ depends only on $J$ and $h$, if $k_0$ is large. Hence $\|q^{(j)}\|_{C^3}\le C\nu_j$.
+
+For $\varphi$ as in (\ref{series}) let $T\varphi=-\epsilon_0^{-1}\sum_js_jb_j\nu_j^{k+4}q^{(j)}$. With $Q=k+9$ the series converges, and it has the two properties. The tensors $q^{(j)}$ are solenoidal, so $T\varphi$ is solenoidal. A solenoidal tensor of class $C^3$ is determined by its integrals over the closed geodesics, by (\ref{l2}) with $\epsilon\to0$ and $R\to\infty$. So $T\varphi$ depends only on $\varphi$, and $T$ is linear.
+\end{proof}
+
+\paragraph{What we have now.} A metric $g_*\in\Us$ of class $C^k$ on $S$ for which different classes have different lengths, since $\Delta(\xi_*)>0$, a partner $(M,g')\in\Ms$ of $g_*$ with $\dGH\ge\varrho_0$ from $(S,g_*)$, the map $\kappa:\Cs(M)\to\Cs(S)$ that preserves the lengths, which is surjective, and the operator $T$. In the next sections we show that $\kappa$ is induced by an isomorphism of the fundamental groups.
+
+\section{From lengths to the fundamental group}\label{secmap}
+
+In the following sections $(M,g')$ and $(S,g)$ are closed connected surfaces of negative curvature with metrics of class $C^5$, orientable or not, $\Gamma'$ and $\Gamma$ are their fundamental groups, $L(c)$ is the length of the closed geodesic $c$, and $\chi(c)>0$ is the logarithm of the absolute value of the larger eigenvalue of its linear Poincar\'e map. For $\gamma$ in $\Gamma$ or $\Gamma'$ let $[\gamma]$ be its class in $\Cs(S)$ or $\Cs(M)$, and let $SS$ and $SM$ be the unit tangent bundles. We suppose:
+\begin{itemize}
+\item[(H1)] $\kappa:\Cs(M)\to\Cs(S)$ is a map \emph{onto} $\Cs(S)$ with $L(\kappa(c'))=L(c')$ for all $c'\in\Cs(M)$.
+\item[(H2)] Different elements of $\Cs(S)$ have different lengths. So $\kappa$ is determined by (H1), and $\kappa(c'^p)=\kappa(c')^p$ for $p\ge1$.
+\item[(H3)] There are a positive function $\omega$ of class $C^2$ on $SS$ with $\omega(-v)=\omega(v)$ and a linear map $T$ from $C^\infty(S)$ to the symmetric tensors of degree two and class $C^2$ on $M$ with $\int_{c'}T\varphi(\dot c',\dot c')\,dt=\int_c\varphi\,\omega(\dot c)\,dt$ for $c=\kappa(c')$, for all $c'\in\Cs(M)$.
+\end{itemize}
+
+\begin{theorem}\label{map}
+Under these assumptions there is an isomorphism $\rho:\Gamma'\to\Gamma$ with $\kappa([\gamma'])=[\rho(\gamma')]$ for all $\gamma'\in\Gamma'\setminus1$. So the two surfaces have the same marked length spectrum, and $\kappa$ is a bijection.
+\end{theorem}
+
+\begin{proof}[Proof of Proposition \ref{core} with Theorem \ref{map}]
+Let $g=g_*$, $(M,g')$, $\kappa$ and $T$ be as at the end of Section~\ref{secT}. Then (H1) is true, (H2) is true since $\Delta(\xi_*)>0$, and (H3) is Proposition~\ref{T} with the function $\omega(v)=\hat g(v,v)$ of class $C^k$. So by Theorem~\ref{map} $(M,g')$ is a marked partner of $g_*$, and it has $\dGH\ge\varrho_0$ from $(S,g_*)$. This is (\ref{plan}).
+\end{proof}
+
+\emph{In Theorem~\ref{map} nothing has to be uniform, and no lower bound for the gaps is used.} We do not suppose that $\kappa$ is injective or preserves $\chi$ or primitive classes. From here on $C,C_0,\dots$ are positive numbers that may depend on both surfaces, and the letters $J$, $X$ and $k$ get a new meaning: $J(v)$ is a regularized length, $X$ a coordinate on the circle at infinity, and $k$ an exponent. Also $h$ and $q$ are used again, for a function on the unit tangent bundle and for a point on a geodesic.
+
+\section{One closed geodesic}\label{secone}
+
+In this section $N$ is a closed surface of negative curvature, for example $S$ or $M$, with universal covering $\tilde N$, circle at infinity $\pa$ and group $\Gamma$. For $\xi\in\pa$ and $x,y\in\tilde N$ let $b_\xi(x,y)=\lim_{p\to\xi}(d(x,p)-d(y,p))$, and $H_\xi(x)$ the horocycle about $\xi$ through $x$. If $\xi\ne\eta$, then $(\xi,\eta)$ denotes the geodesic from $\xi$ to $\eta$. We use that the stable and the unstable foliation of the geodesic flow are of class $C^1$ \cite{Ho,HP}. So $\pa$ has the structure of a manifold of class $C^1$, in which for every $\eta$ the map $\xi\mapsto(\xi,\eta)$ is a diffeomorphism from $\pa\setminus\{\eta\}$ to the set of geodesics with the end $\eta$, and $\Gamma$ acts by diffeomorphisms.
+
+Let $\beta\in\Gamma$ be primitive, $\ell=L(\beta)$, $A$ its axis, $A^-$ and $A^+$ the repelling and the attracting fixed point, and $o\in A$. The stabilizer of $A^-$ in $\Gamma$ is $\langle\beta\rangle$, and the same is true for $A^+$, and no element of $\Gamma$ maps $A^-$ to $A^+$. Let $\nu=\pm e^{-\chi(\beta)}$ with the sign $+$ if and only if $\beta$ preserves the orientation.
+
+\paragraph{The coordinates $X$ and $Y$.} The geodesics with the end $A^+$ form a curve of class $C^3$, because a horocycle about $A^+$ is of class $C^4$. $\beta^{-1}$ acts on it by a diffeomorphism of class $C^3$ and contracts it to $A$, and the derivative at $A$ is $\nu$. Let $x$ be a coordinate of class $C^3$ near $A$ with $x(A)=0$. Then $X=\lim_{j\to\infty}\nu^{-j}\,x\circ\beta^{-j}$ exists, because a contraction of class $C^2$ in dimension one can be linearized. This is a diffeomorphism $X:\pa\setminus\{A^+\}\to\R$ of class $C^1$ with
+\[
+    X(A^-)=0,\qquad X(\beta^{-1}\xi)=\nu X(\xi),
+\]
+and it is unique up to a factor. In the same way there is $Y:\pa\setminus\{A^-\}\to\R$ with $Y(A^+)=0$ and $Y(\beta\eta)=\nu Y(\eta)$. For $v\in\Gamma\setminus\langle\beta\rangle$ let
+\[
+    X(v)=X(v^{-1}A^-)\ne0,\quad Y(v)=Y(vA^+)\ne0,\quad J(v)=b_{vA^+}(q,vo),\ \ q=(A^-,vA^+)\cap H_{A^-}(o) .
+\]
+So $J(v)$ is the length, with a sign, of the part of $(A^-,vA^+)$ between $H_{A^-}(o)$ and $H_{vA^+}(vo)$. We have
+\begin{equation}\label{conj}
+   X(\beta^cv\beta^d)=\nu^{d}X(v),\qquad Y(\beta^cv\beta^d)=\nu^{c}Y(v),\qquad J(\beta^cv\beta^d)=J(v)+(c+d)\ell .
+\end{equation}
+
+\begin{lemma}\label{length}
+We can choose the factor in $X$ such that for all $v,v_1,v_2\in\Gamma\setminus\langle\beta\rangle$ and $i\to\infty$
+\begin{align}
+    J(v_1\beta^iv_2)&=i\ell+J(v_1)+J(v_2)+X(v_1)Y(v_2)\,\nu^i(1+o(1)),\label{two}\\
+    L(v\beta^i)&=i\ell+J(v)+X(v)Y(v)\,\nu^i(1+o(1)).\label{one}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $\xi\in\pa\setminus\{A^+\}$, $\eta\in\pa\setminus\{A^-\}$, $\xi\ne\eta$ let $[\xi,\eta]=l(\xi,\eta)+l(A^-,A^+)-l(\xi,A^+)-l(A^-,\eta)$, where $l(\cdot,\cdot)$ is the length of the geodesic between two horocycles about its ends. This does not depend on the choice of the four horocycles, and $[\beta\xi,\beta\eta]=[\xi,\eta]$. Up to the sign it is the integral of the Liouville measure over the set of the geodesics between $\xi,A^-$ and $\eta,A^+$, see \cite{O}. This measure has a continuous positive density on the surface of all geodesics, and $(X,Y)$ are coordinates of class $C^1$ on this surface near $A$. So $[\xi,\eta]=c_0X(\xi)Y(\eta)(1+o(1))$ for $\xi\to A^-$, $\eta\to A^+$ with a number $c_0\ne0$, and we choose $X$ such that $c_0=1$. For $\xi$ in a compact subset of $\pa\setminus\{A^+\}$ and $\eta$ in a compact subset of $\pa\setminus\{A^-\}$ we get for $i\to\infty$, with $j=\lfloor i/2\rfloor$,
+\begin{equation}\label{bracket}
+    [\xi,\beta^i\eta]=[\beta^{-j}\xi,\beta^{i-j}\eta]=X(\xi)Y(\eta)\nu^i(1+o(1)),
+\end{equation}
+where $o(1)$ is uniform. Let $\xi=v_1^{-1}A^-$ and $\eta=v_2A^+$. We apply $v_1^{-1}$ to the geodesic in the definition of $J(v_1\beta^iv_2)$. So $J(v_1\beta^iv_2)$ is the length of $(\xi,\beta^i\eta)$ between $H_\xi(v_1^{-1}o)$ and $H_{\beta^i\eta}(\beta^iv_2o)$. In the same way $J(v_1)$ is the length of $(\xi,A^+)$ between $H_\xi(v_1^{-1}o)$ and $H_{A^+}(o)$, and $i\ell+J(v_2)$ is the length of $(A^-,\beta^i\eta)$ between $H_{A^-}(o)$ and $H_{\beta^i\eta}(\beta^iv_2o)$. So
+\[
+    J(v_1\beta^iv_2)=i\ell+J(v_1)+J(v_2)+[v_1^{-1}A^-,\beta^iv_2A^+],
+\]
+and (\ref{two}) is (\ref{bracket}). For (\ref{one}) let $\gamma=v\beta^i$, and $\gamma^-$ its repelling fixed point. Then $L(\gamma)=\lim_{m\to\infty}(J(\gamma^mv)-J(\gamma^{m-1}v))$, and by the last formula with $v_1=\gamma^{m-1}v$, $v_2=v$ this is
+\[
+    i\ell+J(v)+\lim_{m\to\infty}[v^{-1}\gamma^{-(m-1)}A^-,\beta^ivA^+]=i\ell+J(v)+[v^{-1}\gamma^-,\beta^ivA^+] .
+\]
+For $i\to\infty$ we have $\gamma^-\to A^-$, since $\gamma^{-1}=\beta^{-i}v^{-1}$. So (\ref{one}) follows from (\ref{bracket}).
+\end{proof}
+
+\emph{Several closed geodesics.} In Lemma~\ref{onegood} we need a similar formula for closed geodesics that stay near different closed geodesics one after the other. Let $\alpha_1,\dots,\alpha_r\in\Gamma$ be primitive, $r\ge2$, and $\eta_1,\dots,\eta_r\in\Gamma$ such that the axes of $\alpha_{s-1}$ and of $\eta_s\alpha_s\eta_s^{-1}$ are different for all $s$ modulo $r$. Fix $m_1$ and let $m_2,\dots,m_r\to\infty$. Then
+\begin{equation}\label{mixed}
+   L(\eta_1\alpha_1^{m_1}\cdots\eta_r\alpha_r^{m_r})-\sum_sm_sL(\alpha_s)\;\longrightarrow\;J^*+P\,\nu(\alpha_1)^{m_1}(1+\varepsilon(m_1)),\qquad\varepsilon(m_1)\to0\ \text{ for }m_1\to\infty,
+\end{equation}
+where $J^*$ and $P\ne0$ do not depend on $m_1$. Indeed the closed geodesics converge to $r-1$ geodesics that go from one closed geodesic to another one, and the left side converges to the sum of their regularized lengths. Only one of them depends on $m_1$, the one that stays near $\alpha_1$. Its length between two fixed horocycles is $m_1L(\alpha_1)+\mathrm{const}+[\xi,\alpha_1^{m_1}\eta]$ with the bracket for $\alpha_1$, where $\xi$ and $\eta$ are not fixed points of $\alpha_1$. So we can use (\ref{bracket}).
+
+\section{Identification of excursions for one closed geodesic}\label{secid}
+
+For $\varphi\in C^\infty(S)$ and a closed geodesic $c$ of $S$ let $I_\varphi(c)=\int_c\varphi\,\omega\,dt$. By (H3) this is the integral of $T\varphi$ over $c'$, if $c=\kappa(c')$. \emph{We always use this for all functions $\varphi$ at the same time.}
+
+\paragraph{Geodesics that are asymptotic to $\alpha$.} Let $\alpha\in\Gamma$ be primitive with the axis $A$ and a point $o=A(0)$ on it. For $\eta\in\Gamma\setminus\langle\alpha\rangle$ and signs $\varepsilon,\varepsilon'$ the geodesic from $A(-\varepsilon\infty)$ to $\eta A(\varepsilon'\infty)$ has an image $\bar\eta$ in $S$ that begins near $\alpha$ with the direction of $\alpha^\varepsilon$ and ends near $\alpha$ with the direction of $\alpha^{\varepsilon'}$. Let $J_\varphi(\eta)$ be the regularized integral of $\varphi\,\omega$ over $\bar\eta$, that is, the limit of the integral over the geodesic from $A(-\varepsilon n\ell)$ to $\eta A(\varepsilon'n\ell)$, minus $2nI_\varphi(\alpha)$, where $\ell=L(\alpha)$. The limit exists, because $\bar\eta$ approaches $\alpha$ exponentially fast at both ends. If $\eta$ is replaced by $\alpha^{c}\eta\alpha^{d}$, then $\bar\eta$ does not change, and $J_\varphi(\eta)$ changes by an integral multiple of $I_\varphi(\alpha)$, which is the same multiple for all $\varphi$.
+
+\begin{lemma}\label{excursions}
+Let $c_n\in\Cs(S)$ and $N_n\in\N$, $N_n\to\infty$, such that $I_\varphi(c_n)-N_nI_\varphi(\alpha)$ converges for every $\varphi\in C^\infty(S)$. Then there are finitely many $\eta_1,\dots,\eta_r\in\Gamma\setminus\langle\alpha\rangle$ with signs, where the geodesics $\bar\eta_1,\dots,\bar\eta_r$ are unique up to their order and directions, and an integer $e$, such that for all large $n$, with an order and with directions that may depend on $n$,
+\begin{equation}\label{data}
+\begin{aligned}
+    &c_n=[\eta_1\alpha^{k_1}\cdots\eta_r\alpha^{k_r}],\qquad |k_s|=|k_s(n)|\to\infty,\qquad\sum_s|k_s|=N_n+e,\\
+    &I_\varphi(c_n)=\sum_s|k_s|I_\varphi(\alpha)+\sum_sJ_\varphi(\eta_s)+o(1),
+\end{aligned}
+\end{equation}
+where $c_n$ follows $\bar\eta_s$ between two of its long stays near $\alpha$. {\rm(}For $r=0$ $c_n$ is a power of $\alpha$.{\rm)}
+\end{lemma}
+\begin{proof}
+We take a smooth function $\varphi\ge0$ that is zero exactly on the curve $\alpha$. (By Whitney such a function exists for every closed set.) A geodesic segment that is contained in this curve is tangent to it. So for every neighbourhood $U$ of the two orbits $\pm\alpha$ in $SS$ the integral of $\varphi\,\omega$ over a geodesic segment of length one that meets the complement of $U$ is bounded from below. (If a closed geodesic is shorter than one, the segment runs around it several times.) Hence $c_n$ spends only a bounded time outside of $U$. For a subsequence we get the first statement of (\ref{data}) with fixed $\eta_s$, and the last one, where $\sum|k_s|-N_n$ is constant, since it is a bounded integer. \emph{For different geodesics $\bar\eta$ the functionals $\varphi\mapsto J_\varphi(\eta)$ are linearly independent modulo $I_\varphi(\alpha)$:} two different geodesics meet in at most countably many points, so there is a point of $\bar\eta_1$ that is not on $\alpha$ and not on the other ones, and we use functions with support near this point. So the limit of $I_\varphi(c_n)-N_nI_\varphi(\alpha)$ determines the $\bar\eta_s$ with their multiplicities, and after a choice of the $\eta_s$ also $e$. Hence they are the same for all subsequences.
+\end{proof}
+
+\begin{lemma}\label{error}
+In the situation of Lemma~\ref{excursions} let $r\ge2$ and $k_{\min}=\min_s|k_s|$. There are $c_0>0$ and finitely many functions $\varphi$, such that for every large $n$ the absolute value of the term $o(1)$ in (\ref{data}) is for one of these $\varphi$ at least $c_0e^{-2k_{\min}\chi}$, and at least $c_0e^{-k_{\min}\chi}$ if $r=2$.
+\end{lemma}
+\begin{proof}
+Let $s$ be such that $|k_s|=k_{\min}$, and let $\bar\eta$ be the geodesic that $c_n$ follows after this stay. Let $z_0$ be a point of $\bar\eta$ that is not on $\alpha$ and not on those $\bar\eta_{s'}$ that are different from $\bar\eta$, and no double point of $\bar\eta$. Let $B$ be a small disc about $z_0$ that does not meet $\alpha$ and the other $\bar\eta_{s'}$ and that $\bar\eta$ crosses in one arc. The geodesic arcs in $B$ near this arc have coordinates $(x,y)$ of class $C^2$, such that $(0,0)$ is the arc of $\bar\eta$, the set $\{x=0\}$ is the unstable leaf of $\bar\eta$, and the derivatives with respect to $x$ and $y$ at $(0,0)$ are the stable and the unstable Jacobi field $j^s$, $j^u$ along $\bar\eta$. For $\varphi\in C^2_c(B)$ let $\Psi_\varphi(x,y)$ be the integral of $\varphi\,\omega$ over the arc $(x,y)$. Since $\omega$ is of class $C^2$, $\Psi_\varphi$ is of class $C^2$ near $(0,0)$, and it depends continuously on $\varphi$ for the norms of $C^2$. For large $n$ the closed geodesic $c_n$ has in $B$ one arc $(x_{s'},y_{s'})$ for every $s'$ with $\bar\eta_{s'}=\bar\eta$, and no others. So for $\varphi\in C^\infty_c(B)$ the term $o(1)$ in (\ref{data}) is equal to
+\begin{equation}\label{arcs}
+     \sum_{s'}\big(\Psi_\varphi(x_{s'},y_{s'})-\Psi_\varphi(0,0)\big).
+\end{equation}
+For the arc after the stay $k_s$ we have $|x_s|\ge ce^{-k_{\min}\chi}$, where $\chi=\chi(\alpha)$, because during this stay $c_n$ approaches the unstable leaf of $\alpha$ with this rate, and all $|x_{s'}|,|y_{s'}|$ are at most $Ce^{-k_{\min}\chi}$.
+
+\emph{Three functions.} $T$ is defined for smooth functions, but $\bar\eta$ need not be a smooth curve, because $g$ has only finitely many derivatives. So we cannot prescribe the zeros of $\varphi$ exactly, and we use an approximation. Let $\mathsf n$ be a coordinate of class $C^2$ in $B$ that is zero on $\bar\eta$ and is the signed distance from $\bar\eta$. For $\varphi=\mathsf nf$ with $f\in C^2_c(B)$ the derivative $D\Psi_\varphi(0,0)$ is the linear form $(x,y)\mapsto\int f\omega\,(xj^s+yj^u)\,dt$ along $\bar\eta$, with the normal components of the two fields. Since $j^s$ and $j^u$ are linearly independent, these forms are all linear forms on $\R^2$. Since $C_c^\infty(B)$ is dense in $C_c^2(B)$, there are $\psi_1,\psi_2\in C_c^\infty(B)$ with $D\Psi_{\psi_1}(0,0)=dx$ and $D\Psi_{\psi_2}(0,0)=dy$. For $\varphi=\mathsf n^2f$ with $f\ge0$ and $f(z_0)>0$ we have $D\Psi_\varphi(0,0)=0$, and the second derivative of $\Psi_\varphi$ at $(0,0)$ is the quadratic form $2\int f\omega\,(xj^s+yj^u)^2dt$, which is positive definite. We approximate this $\varphi$ in $C^2$ by a function in $C_c^\infty(B)$ and subtract a small linear combination of $\psi_1$ and $\psi_2$. So there is $\psi_0\in C_c^\infty(B)$ with $D\Psi_{\psi_0}(0,0)=0$ and a positive definite second derivative at $(0,0)$.
+
+For $\varphi=\psi_0$ the sum (\ref{arcs}) is at least $c\sum_{s'}(x_{s'}^2+y_{s'}^2)$. This is the first claim.
+
+Let $r=2$. For $\varphi=\psi_1$ the sum (\ref{arcs}) is $\sum_{s'}x_{s'}+O(e^{-2k_{\min}\chi})$. If $\bar\eta_1\ne\bar\eta_2$, then there is only one arc, and the claim follows. Let $\bar\eta_1=\bar\eta_2$ as geodesics without direction. Then $c_n$ passes both times in the same direction: if $\bar\eta_1$ begins with $\alpha^\varepsilon$ and ends with $\alpha^{\varepsilon'}$, then $\bar\eta_2$ begins with $\alpha^{\varepsilon'}$, because the direction does not change during a stay, but $\bar\eta_1$ with the reversed direction begins with $\alpha^{-\varepsilon'}$. Hence $x_1+x_2=\hat x\big(\pm e^{-|k_1|\chi}(1+o(1))\pm e^{-|k_2|\chi}(1+o(1))\big)$ with a fixed $\hat x\ne0$, where the signs are different only if $\alpha$ reverses the orientation and $k_1-k_2$ is odd. So $|x_1+x_2|\ge ce^{-k_{\min}\chi}$.
+\end{proof}
+
+\begin{lemma}\label{finite}
+Let $\alpha\in\Cs(S)$ be primitive. There are only finitely many primitive $a'\in\Cs(M)$, and at least one, for which $\kappa(a')$ is a power of $\alpha$.
+\end{lemma}
+\begin{proof}
+There is one, since $\kappa$ is onto and $\kappa(a'^p)=\kappa(a')^p$: if $\kappa(c')=\alpha$, then $c'$ is primitive. Let $\varphi\ge0$ be zero exactly on the curve $\alpha$. As in the proof of Lemma~\ref{excursions} there is $c_0>0$ with $I_\varphi(c)\ge c_0$ for all $c\in\Cs(S)$ that are not powers of $\alpha$. The function $F(v)=T\varphi(v,v)$ on $SM$ is of class $C^1$, and its integrals over all closed orbits are nonnegative. So there are H\"older continuous functions $f$ and $h\ge0$ on $SM$ with $F=\dot f+h$, where $\dot f$ is the derivative of $f$ along the geodesic flow \cite{LT,PS}. For every $c'\in\Cs(M)$ we have $\int_{c'}h=I_\varphi(\kappa(c'))$. So
+\begin{equation}\label{jump}
+     \int_{c'}h<c_0\quad\Longrightarrow\quad\kappa(c')\text{ is a power of }\alpha .
+\end{equation}
+Suppose that the set of all primitive $a'$ for which $\kappa(a')$ is a power of $\alpha$ is infinite. Since $SM$ is compact, for every $\delta>0$ there are two different elements of this set whose orbits contain vectors $v_1$, $v_2$ at a distance less than $\delta$. Let $a,b\in\Gamma'$ be elements in these classes whose axes pass through lifts of $v_1$ and $v_2$ at this distance. By the closing lemma the closed geodesic in the class of $a^nb$ follows the orbit of $v_1$ $n$ times and then the one of $v_2$ once, with an error that is at most $C\delta$ and decreases exponentially with the distance in time from the two jumps, where the constants do not depend on $n$. Since $h=0$ on the two orbits, $\int_{a^nb}h\le C\delta^{1/C}<c_0$, if $\delta$ is small. So $\kappa([a^nb])$ is a power of $\alpha$, and $L(a^nb)\in L(\alpha)\Z$ for all $n\ge1$, and $L(a)\in L(\alpha)\Z$. But by (\ref{one}), for $a$ in place of $\beta$, we have $L(a^nb)=nL(a)+J+P\nu^n(1+o(1))$ with $P\ne0$ and $0<|\nu|<1$. So $J+P\nu^n(1+o(1))\in L(\alpha)\Z$ for all $n$, and this is impossible.
+\end{proof}
+
+Let $\alpha'\in\Gamma'$ be primitive, $\kappa([\alpha'])=[\alpha^k]$ with $\alpha\in\Gamma$ primitive and $k\ge1$. We say that $\alpha'$ is \emph{good} if $\chi(\alpha')=k\chi(\alpha)$, that is, if $\chi(\alpha')=\chi(\kappa(\alpha'))$.
+
+\begin{lemma}\label{dichotomy}
+Let $\alpha'$, $\alpha$, $k$ be as above and $u'\in\Gamma'\setminus\langle\alpha'\rangle$. If $\chi(\alpha')>\frac23k\chi(\alpha)$, then $\alpha'$ is good, and there is $v\in\Gamma\setminus\langle\alpha\rangle$ with $\kappa([u'\alpha'^n])=[v\alpha^{kn}]$ for all large $n$.
+\end{lemma}
+\begin{proof}
+Let $c_n=\kappa([u'\alpha'^n])$ and $\chi'=\chi(\alpha')$. Since $T\varphi$ is of class $C^2$, its integral over $[u'\alpha'^n]$ is $nkI_\varphi(\alpha)+J'_\varphi+O(ne^{-n\chi'})$: the geodesic differs from the one that is asymptotic to $\alpha'$ by a stable and an unstable displacement whose product is $O(e^{-n\chi'})$ at every time of the stay, and the excursion changes by $O(e^{-n\chi'})$. (In coordinates $(x,y)$ in which the stable and the unstable manifold of $\alpha'$ are the axes, a function $F$ of class $C^2$ satisfies $F(x,y)-F(x,0)-F(0,y)+F(0,0)=O(|xy|)$.) So we can use Lemma~\ref{excursions} with $N_n=kn$. We have $r\ge1$, since otherwise $L([u'\alpha'^n])\in L(\alpha)\Z$ for all large $n$, which is impossible as in the last proof. Since $\sum|k_s|=kn+O(1)$, we have $k_{\min}\le\frac{kn}r+O(1)$. By Lemma~\ref{error} $e^{-k_{\min}\chi(\alpha)}\le Cne^{-n\chi'}$ for $r=2$, so $\chi'\le\frac12k\chi(\alpha)$, and $e^{-2k_{\min}\chi(\alpha)}\le Cne^{-n\chi'}$ for $r\ge3$, so $\chi'\le\frac23k\chi(\alpha)$. Hence $r=1$. So $\bar\eta_1$ begins and ends with the same direction $\alpha^{\pm1}$, and after a change of the direction of $c_n$ we have $c_n=[\eta_1\alpha^{kn+e}]$, and $v=\eta_1\alpha^e$. The lengths of $[u'\alpha'^n]$ and $[v\alpha^{kn}]$ are equal for all large $n$. By (\ref{one})
+\begin{equation}\label{first}
+    J(u')+P'\nu'^n(1+o(1))=J(v)+P\nu^{kn}(1+o(1)),\qquad P,P'\ne0,
+\end{equation}
+with $\nu'=\pm e^{-\chi'}$ and $\nu=\pm e^{-\chi(\alpha)}$. So $\nu'=\nu^k$, and $\alpha'$ is good.
+\end{proof}
+
+\begin{lemma}\label{onegood}
+For every primitive $\alpha\in\Gamma$ there is a good $\alpha'\in\Gamma'$ such that $\kappa([\alpha'])$ is a power of $[\alpha]$.
+\end{lemma}
+\begin{proof}
+Let $a_1',\dots,a_p'$ represent the finitely many classes in Lemma~\ref{finite}, $\kappa([a_i'])=[\alpha^{k_i}]$, and let $\varphi$, $h$, $c_0$ be as in its proof. We fix $v\in\Gamma\setminus\langle\alpha\rangle$ and $c_n'\in\Cs(M)$ with $\kappa(c_n')=[v\alpha^n]$. So $\int_{c'_n}h=I_\varphi([v\alpha^n])\le C$.
+
+\emph{1. For every neighbourhood $U$ of the orbits $\pm a_1',\dots,\pm a'_p$ in $SM$ the time that $c_n'$ spends outside of $U$ is bounded.} Otherwise, for a subsequence, there are more and more points of $c_n'$ outside of $U$ whose distances in time are at least one. We cover $SM$ with $Q$ balls of diameter $\delta$, and divide these points into groups of $Q+1$ consecutive ones. Since the integral of $h$ over $c_n'$ is bounded, there is a group such that the integral of $h$ over the corresponding piece of $c'_n$ tends to zero for $n\to\infty$. Two points of this group have a distance less than $\delta$. By the closing lemma there is a closed orbit that follows the piece of $c_n'$ between them, and the integral of $h$ over it is at most $C\delta^{1/C}+o(1)$. If $\delta$ is small, this is less than $c_0$, and by (\ref{jump}) this closed orbit is one of the orbits $\pm a_i'$, run through once or several times. But it passes at a distance of at most $C\delta$ from a point outside of $U$. This is a contradiction for small $\delta$.
+
+\emph{2. Words.} So for a subsequence $c_n'=[\eta_1'\alpha_1'^{m_1}\cdots\eta_r'\alpha_r'^{m_r}]$ with fixed $\eta'_s\in\Gamma'$ and fixed $\alpha'_s\in\{a_1'^{\pm1},\dots,a_p'^{\pm1}\}$, where $m_s=m_s(n)\to\infty$, and between two stays $c_n'$ follows a geodesic that is asymptotic to $\alpha'_{s-1}$ in the past and to $\alpha'_s$ in the future. Here $r\ge1$, since otherwise $c_n'$ is a power of some $a_i'$ and $L([v\alpha^n])\in L(\alpha)\Z$ for infinitely many $n$, which is impossible as in the last proofs. Let $c'(m)$, $m\in\N^r$, be the class with these $\eta'_s$, $\alpha'_s$ and the exponents $m_s$, and $\kappa([\alpha_s'])=[\alpha^{k(s)}]$. For $\min_sm_s\to\infty$
+\[
+    I_\varphi(\kappa(c'(m)))=\sum_sm_sk(s)\,I_\varphi(\alpha)+J'_\varphi+o(1)\qquad\text{for all }\varphi\in C^\infty(S),
+\]
+where $J'_\varphi$ does not depend on $m$. For $m=m(n)$ the left side is $I_\varphi([v\alpha^n])=nI_\varphi(\alpha)+J_\varphi(v)+o(1)$. So the integer $n-\sum_sm_s(n)k(s)$ is bounded, for a subsequence it is a constant $e$, and $J'_\varphi=eI_\varphi(\alpha)+J_\varphi(v)$ for all $\varphi$. So by Lemma~\ref{excursions}, if $\min_sm_s$ is large, then $\kappa(c'(m))=[v\alpha^N]$ with $N=e+\sum_sm_sk(s)$.
+
+\emph{3. Lengths.} So $L(c'(m))=NL(\alpha)+J(v)+P\nu(\alpha)^N(1+o(1))$ with $P\ne0$, if $\min_sm_s$ is large. If $r\ge2$, we fix a large $m_1$ and let $m_2,\dots,m_r\to\infty$. Then $N\to\infty$, and $L(c'(m))-NL(\alpha)$ tends to $J(v)$. The axes of $\alpha'_{s-1}$ and $\eta'_s\alpha'_s\eta_s'^{-1}$ are different, because $c_n'$ leaves the one before it comes to the other. So by (\ref{mixed}), where $L(\alpha'_s)=k(s)L(\alpha)$, this limit is $J^{**}+P_1'\nu(\alpha_1')^{m_1}(1+\varepsilon(m_1))$, where $J^{**}$ and $P_1'\ne0$ do not depend on $m_1$, and $\varepsilon(m_1)\to0$ for $m_1\to\infty$. This cannot be $J(v)$ for all large $m_1$. So $r=1$, and (\ref{one}) in $M$ gives $J^{**}+P_1'\nu(\alpha'_1)^{m_1}(1+o(1))=J(v)+P\nu(\alpha)^{k(1)m_1+e}(1+o(1))$ with $P_1'\ne0$. Hence $\chi(\alpha_1')=k(1)\chi(\alpha)$.
+\end{proof}
+
+\section{The map $\sigma$}\label{secsigma}
+
+By Lemma~\ref{onegood} there is a good $\beta'\in\Gamma'$. Let $\kappa([\beta'])=[\beta^k]$ with a primitive $\beta\in\Gamma$ and $k\ge1$. We use the notation of Section~\ref{secone} for $\beta$ in $S$, and for $\beta'$ in $M$ with primes: $A'$, $o'$, $X'$, $Y'$, $J'$. By Lemma~\ref{dichotomy} we have $L(\beta')=kL(\beta)$, $\nu'=\nu^k$, and for every $u\in\Gamma'\setminus\langle\beta'\rangle$ there is $v\in\Gamma\setminus\langle\beta\rangle$ with $\kappa([u\beta'^i])=[v\beta^{ki}]$ for all large $i$. By (\ref{one})
+\begin{equation}\label{products}
+      J(v)=J'(u),\qquad X(v)Y(v)=X'(u)Y'(u) .
+\end{equation}
+
+\begin{lemma}\label{unique}
+If $v_1,v_2\in\Gamma\setminus\langle\beta\rangle$ and $[v_1\beta^j]=[v_2\beta^j]$ for infinitely many $j\in\N$, then $v_2=\beta^cv_1\beta^{-c}$ for some $c\in\Z$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{excursions} the geodesics $\bar v_1$ and $\bar v_2$ agree up to the direction. Since both begin and end with the direction of $\beta$, they agree with the direction. So $v_2=\beta^cv_1\beta^d$ with $c,d\in\Z$. By (\ref{one}) $J(v_1)=J(v_2)$, and by (\ref{conj}) $c+d=0$.
+\end{proof}
+
+\begin{proposition}\label{sigma}
+After a change of the direction of $\beta$, if necessary, there are a number $\lambda\ne0$ and a map $\sigma:\Gamma'\setminus\langle\beta'\rangle\to\Gamma\setminus\langle\beta\rangle$ such that for every $u$
+\begin{itemize}
+\item[{\rm(a)}] $\kappa([u\beta'^i])=[\sigma(u)\beta^{ki}]$ for all large $i$, and
+\[
+   J(\sigma(u))=J'(u),\qquad X(\sigma(u))=\lambda^{-1}X'(u),\qquad Y(\sigma(u))=\lambda Y'(u);
+\]
+\item[{\rm(b)}] there are $w\in\Gamma'\setminus\langle\beta'\rangle$ and infinitely many $i\in\N$ with $\sigma(w\beta'^iu)=\sigma(w)\beta^{ki}\sigma(u)$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+\emph{1. Two excursions.} Let $u_1,u_2\in\Gamma'\setminus\langle\beta'\rangle$ and $v_1,v_2$ as above. Let $c=\kappa([u_1\beta'^{i_1}u_2\beta'^{i_2}])$ with $i_1,i_2\to\infty$. The regularized integrals of $T\varphi$ for $u_1$ and $u_2$ add up. So by Lemma~\ref{excursions} we have $c=[v_1\beta^{k_1}v_2\beta^{k_2}]$ with $k_1+k_2=k(i_1+i_2)$, if $i_1$ and $i_2$ are large. (The stays have the same direction, because $\bar v_1$ and $\bar v_2$ begin and end with the direction of $\beta$.) We fix $i_1$ and let $i_2\to\infty$. By (\ref{one}) and (\ref{two}), for the excursion $u_1\beta'^{i_1}u_2$, the length of $c$ minus the sum $(i_1+i_2)L(\beta')+J'(u_1)+J'(u_2)$ is
+\begin{equation}\label{double}
+    X'(u_1)Y'(u_2)\nu'^{i_1}(1+\varepsilon(i_1))+X'(u_1\beta'^{i_1}u_2)\,Y'(u_1\beta'^{i_1}u_2)\,\nu'^{i_2}(1+o(1))\qquad(i_2\to\infty),
+\end{equation}
+where $\varepsilon(i_1)\to0$ for $i_1\to\infty$. For large $i_1$ the first term is not zero, and by Lemma~\ref{excursions} $k_1$ and $k_2$ are large, if $i_1$ and $i_2$ are large. So $k_1$ and $k_2$ cannot both tend to $\infty$, and for infinitely many $i_2$ one of them, and always the same one, is a fixed number.
+
+\emph{First case: for infinitely many $i_1$ it is $k_1$.} Then the length of $c$ has the form (\ref{double}) with $v_1,v_2,k_1,k_2$, too. Comparing the limits for $i_2\to\infty$ we see that $k_1-ki_1$ is bounded, and for infinitely many $i_1$ it is a constant $d$. For $i_1\to\infty$ we get $X(v_1)Y(v_2)\nu^d=X'(u_1)Y'(u_2)$. Now we compare the second terms, where $k_2=ki_2-d$. If $i_1\to\infty$, then $u_1\beta'^{i_1}u_2A'^+\to u_1A'^+$, so $Y'(u_1\beta'^{i_1}u_2)\to Y'(u_1)$, and in the same way $X'(u_1\beta'^{i_1}u_2)\to X'(u_2)$. So $X(v_2)Y(v_1)\nu^{-d}=X'(u_2)Y'(u_1)$. Let $\hat v_2=\beta^dv_2\beta^{-d}$. By (\ref{conj}) we have shown:
+\begin{equation}\label{kind1}
+    c=[v_1\beta^{ki_1}\hat v_2\beta^{ki_2}],\qquad X(v_1)Y(\hat v_2)=X'(u_1)Y'(u_2),\qquad X(\hat v_2)Y(v_1)=X'(u_2)Y'(u_1)
+\end{equation}
+for infinitely many $i_1$ and for each of them infinitely many $i_2$. \emph{In the second case} we get in the same way $d\in\Z$ and $\hat v_2=\beta^dv_2\beta^{-d}$ with
+\begin{equation}\label{kind2}
+    c=[v_1\beta^{ki_2}\hat v_2\beta^{ki_1}],\qquad X(v_1)Y(\hat v_2)=X'(u_2)Y'(u_1),\qquad X(\hat v_2)Y(v_1)=X'(u_1)Y'(u_2) .
+\end{equation}
+
+\emph{2. The direction of $\beta$.} We fix $u_0$ and the corresponding $v_0$, and use 1 for the pairs $(u_0,u)$. Let $\lambda=X'(u_0)/X(v_0)$ and $\mu=X'(u_0)/Y(v_0)$. By (\ref{products}) $\lambda=Y(v_0)/Y'(u_0)$ and $\mu=X(v_0)/Y'(u_0)$. So for every $u$ the element $v$ can be replaced by a conjugate $\hat v$ with a power of $\beta$ such that
+\[
+   (X,Y)(\hat v)=(\lambda^{-1}X'(u),\lambda Y'(u))\quad\text{or}\quad(X,Y)(\hat v)=(\mu Y'(u),\mu^{-1}X'(u)) .
+\]
+We say that $u$ is of the first or of the second kind. An element can be of both kinds. \emph{We claim that all $u$ are of the first kind, or all are of the second kind.} Let $u_1$ be of the first and $u_2$ of the second kind, with $\hat v_1$, $\hat v_2$ as above, and use 1 for $(u_1,u_2)$. In the case (\ref{kind1}) there is $d$ with $X'(u_1)Y'(u_2)=X(\hat v_1)\nu^dY(\hat v_2)=\lambda^{-1}X'(u_1)\nu^d\mu^{-1}X'(u_2)$, so $Y'(u_2)=\nu^d(\lambda\mu)^{-1}X'(u_2)$, and $(X,Y)(\hat v_2)=(\nu^d\lambda^{-1}X'(u_2),\nu^{-d}\lambda Y'(u_2))$. So $u_2$ is also of the first kind. In the case (\ref{kind2}) there is $d$ with $X'(u_1)Y'(u_2)=\nu^{-d}X(\hat v_2)Y(\hat v_1)=\nu^{-d}\mu Y'(u_2)\lambda Y'(u_1)$, so $X'(u_1)=\nu^{-d}\lambda\mu Y'(u_1)$, and in the same way $u_1$ is also of the second kind. This proves the claim.
+
+If all $u$ are of the second kind, we replace $\beta$ by $\beta^{-1}$ and each $v$ by $v^{-1}$. This exchanges $A^-$ and $A^+$, the coordinates $X$ and $Y$, and the numbers $X(v)$ and $Y(v)$, and then all $u$ are of the first kind, with $\mu$ in place of $\lambda$. Now let $\sigma(u)$ be the conjugate of $v$ with $(X,Y)(\sigma(u))=(\lambda^{-1}X'(u),\lambda Y'(u))$. It is unique by (\ref{conj}), and we have (a).
+
+\emph{3. Proof of {\rm(b)}.} The pairs $(w^{-1}A'^-,wA'^+)$, $w\in\Gamma'$, are dense in $\pa\tilde M\times\pa\tilde M$. So for given $u$ there is $w$ such that $X'(w)/Y'(w)$ is not one of the numbers $\nu^dX'(u)/Y'(u)$, $d\in\Z$. We use 1 for $u_1=w$, $u_2=u$, $v_1=\sigma(w)$, $v_2=\sigma(u)$. In the case (\ref{kind2}) we would have $X'(u)Y'(w)=X(\sigma(w))\nu^dY(\sigma(u))=\nu^dX'(w)Y'(u)$, which is excluded. So we have (\ref{kind1}), and $X'(w)Y'(u)=X(\sigma(w))\nu^dY(\sigma(u))=\nu^dX'(w)Y'(u)$. So $d=0$, and for infinitely many $i$ and for each of them infinitely many $j$
+\[
+    [\sigma(w)\beta^{ki}\sigma(u)\beta^{kj}]=\kappa([w\beta'^iu\beta'^j])=[\sigma(w\beta'^iu)\beta^{kj}] .
+\]
+By Lemma~\ref{unique} $\sigma(w\beta'^iu)=\beta^{c}\sigma(w)\beta^{ki}\sigma(u)\beta^{-c}$ with $c=c(i)$. We compare the coordinate $Y$ of both sides. On the left side it is $\lambda Y'(w\beta'^iu)\to\lambda Y'(w)$ for $i\to\infty$, and on the right side it is $\nu^c$ times a number that tends to $Y(\sigma(w))=\lambda Y'(w)\ne0$. So $\nu^{c(i)}\to1$, and $c(i)=0$ for all large $i$.
+\end{proof}
+
+\section{The boundary map and the homomorphism}\label{sechom}
+
+\paragraph{The map $F$.} We define $F:\pa\tilde M\to\pa\tilde S$ by $F(A'^-)=A^-$ and
+\[
+      Y(F(\zeta))=\lambda\,Y'(\zeta)\qquad(\zeta\ne A'^-).
+\]
+\emph{$F$ is a homeomorphism}, since $Y$ and $Y'$ are homeomorphisms onto $\R$. We have $F(A'^+)=A^+$, $F\circ\beta'=\beta^k\circ F$, and by Proposition~\ref{sigma}
+\begin{equation}\label{F}
+      F(bA'^+)=\sigma(b)A^+\qquad\text{for all }b\in\Gamma'\setminus\langle\beta'\rangle .
+\end{equation}
+The points $bA'^+$ are dense. \emph{We have to show that for $a\in\Gamma'$ the element $\sigma(ab)\sigma(b)^{-1}$ does not depend on $b$.}
+
+\paragraph{Derivatives.} For $b\in\Gamma\setminus\langle\beta\rangle$ let $D_b\ne0$ be the derivative of $b^{-1}$ at $A^-$ in the coordinate $X$, so $X(b^{-1}\xi)=X(b)+D_bX(\xi)(1+o(1))$ for $\xi\to A^-$. For $\xi=(w\beta^i)^{-1}A^-=\beta^{-i}w^{-1}A^-$ we get
+\begin{equation}\label{Db}
+      X(w\beta^ib)=X(b)+D_b\,\nu^i\,X(w)(1+o(1))\qquad(i\to\infty).
+\end{equation}
+The same is true in $M$. By Proposition~\ref{sigma}(b), and (a) for $w\beta'^iu$, $u$ and $w$, it follows that
+\begin{equation}\label{DD}
+      D_{\sigma(u)}=D'_u\qquad\text{for all }u\in\Gamma'\setminus\langle\beta'\rangle .
+\end{equation}
+
+\paragraph{Affine coordinates on stable leaves.} For $\zeta\in\pa\setminus\{A^-\}$ let $q(\zeta)=(A^-,\zeta)\cap H_{A^-}(o)$ and let $h_\zeta$ be the horocycle about $\zeta$ through $q(\zeta)$. For $\xi\ne\zeta$ let $y_\xi\in h_\zeta$ be the point on $(\xi,\zeta)$, and for $y\in h_\zeta$ let $r_y(t)>0$ be the curvature at distance $t$ from $y$, on the geodesic from $y$ to $\zeta$, of the horocycle about $\zeta$. Let
+\[
+    a_\zeta(\xi)=\int_{q(\zeta)}^{y_\xi}\exp\Big(\int_0^\infty\big(r_{q(\zeta)}(t)-r_y(t)\big)dt\Big)|dy|,
+\]
+an integral along $h_\zeta$, with a sign. Since the horocycles about $\zeta$ contract with the rate $r_y$, this is the limit for $t\to\infty$ of the length of the image of the arc after the time $t$ divided by the contraction along $(A^-,\zeta)$.
+
+\begin{lemma}\label{affine}
+There is a continuous function $j>0$ or $j<0$ on $\pa\setminus\{A^-\}$ such that $X_\zeta(\xi)=j(\zeta)a_\zeta(\xi)$ satisfies, for $\zeta=vA^+$, $v\in\Gamma\setminus\langle\beta\rangle$,
+\[
+      X_\zeta(\xi)=\frac{X(v^{-1}\xi)-X(v)}{D_v}\qquad(\xi\ne\zeta).
+\]
+$X_\zeta(\xi)$ is continuous on the set of all $(\zeta,\xi)$ with $\zeta\ne A^-$, $\xi\ne\zeta$. If $\zeta_n\to\zeta\ne A^-$ and $\xi_n\to\zeta$, then $|X_{\zeta_n}(\xi_n)|\to\infty$.
+\end{lemma}
+\begin{proof}
+The integral over $t$ converges uniformly on compact sets, since geodesics with a common end and base points on one horocycle approach each other exponentially. So $a_\zeta(\xi)$ is continuous, and for fixed $\zeta$ it is a diffeomorphism from $\pa\setminus\{\zeta\}$ to $\R$ of class $C^1$. By the description as a limit, $a_{\gamma\zeta}\circ\gamma$ is an affine function of $a_\zeta$ for every isometry $\gamma\in\Gamma$. In particular $a_{A^+}\circ\beta^{-1}=\nu a_{A^+}$, and by the uniqueness of $X$ the function $a_{A^+}$ is a multiple of $X$. So for $\zeta=vA^+$ the function $\xi\mapsto X(v^{-1}\xi)$ is an affine function of $a_\zeta$, and hence $(X(v^{-1}\xi)-X(v))/D_v$ is the multiple of $a_\zeta$ whose derivative with respect to $X$ at the point $\xi=A^-$ is one. So we have to take for $j(\zeta)^{-1}$ the derivative of $a_\zeta$ with respect to $X$ at $A^-$. This is the derivative at $(A^-,A^+)$ of the holonomy along the unstable foliation from the stable leaf of $A^+$ to the one of $\zeta$, up to a constant factor, and it is continuous in $\zeta$ and not zero, because the foliation is of class $C^1$.
+
+For the last statement let $t_n$ be the time after which the geodesics $(A^-,\zeta_n)$ and $(\xi_n,\zeta_n)$ have the distance one along the horocycle about $\zeta_n$, starting at $h_{\zeta_n}$. Then $t_n\to\infty$. By the description as a limit, $|a_{\zeta_n}(\xi_n)|$ is the corresponding integral for the arc of length one, which is bounded from below, divided by the contraction along $(A^-,\zeta_n)$ up to the time $t_n$, which tends to zero.
+\end{proof}
+
+\begin{lemma}\label{bounded}
+Let $a\in\Gamma'\setminus\langle\beta'\rangle$ and let $K$ be a compact subset of $\pa\tilde M\setminus\{A'^-,a^{-1}A'^-\}$. The set of all elements $\sigma(ab)\sigma(b)^{-1}$ with $b,ab\in\Gamma'\setminus\langle\beta'\rangle$ and $bA'^+\in K$ is finite.
+\end{lemma}
+\begin{proof}
+Let $\zeta=bA'^+\in K$, $v=\sigma(b)$, $w=\sigma(ab)$ and $g=wv^{-1}$. So $gF(\zeta)=wA^+=F(a\zeta)$. Here $F(\zeta)$ and $F(a\zeta)$ stay in a compact subset of $\pa\tilde S\setminus\{A^-\}$. By Lemma~\ref{affine} in $M$ and in $S$, since $(ab)^{-1}A'^-=b^{-1}(a^{-1}A'^-)$ and $w^{-1}A^-=v^{-1}(g^{-1}A^-)$,
+\[
+   X'(ab)-X'(b)=D'_b\,X'_\zeta(a^{-1}A'^-),\qquad X(w)-X(v)=D_v\,X_{F(\zeta)}(g^{-1}A^-) .
+\]
+By Proposition~\ref{sigma} and (\ref{DD}) we get
+\begin{equation}\label{HH}
+      X_{F(\zeta)}(g^{-1}A^-)=\lambda^{-1}X'_\zeta(a^{-1}A'^-) .
+\end{equation}
+The right side is bounded for $\zeta\in K$. So by Lemma~\ref{affine} the point $\xi=g^{-1}A^-$ has a positive distance from $F(\zeta)$ that does not depend on $b$. Hence the geodesic $(\xi,F(\zeta))$ passes at a bounded distance from $o$, and the same is true for $(A^-,F(\zeta))$ and $(A^-,F(a\zeta))$. In particular $q(F(\zeta))$ and $q(F(a\zeta))$ have a bounded distance from $o$, and so has the point $o_1$ of $(\xi,F(\zeta))$ on the horocycle about $F(\zeta)$ through $q(F(\zeta))$.
+
+$g$ maps $(\xi,F(\zeta))$ to $(A^-,F(a\zeta))$ and the horocycle $H_{F(\zeta)}(vo)$ to $H_{F(a\zeta)}(wo)$. The signed distance along the geodesic to this horocycle is $J(v)$ for $q(F(\zeta))$ and $o_1$, hence also for $go_1$, and it is $J(w)$ for $q(F(a\zeta))$. Both points $go_1$ and $q(F(a\zeta))$ are on $(A^-,F(a\zeta))$. So their distance is $|J(w)-J(v)|=|J'(ab)-J'(b)|$. Let
+\begin{equation}\label{tau}
+     \tau_g(\theta)=b_\theta\big(g^{-1}q(g\theta),q(\theta)\big)\qquad\text{for }g\in\Gamma,\ \theta\ne A^-,\ g\theta\ne A^- .
+\end{equation}
+This is a continuous function of $\theta$, and from the definition of $J$ we get $J(gv)-J(v)=\tau_g(vA^+)$ for all $v$. In the same way $J'(ab)-J'(b)=\tau'_a(\zeta)$ in $M$, and this is bounded for $\zeta\in K$. So $d(go,o)$ is bounded, and there are only finitely many such $g$.
+\end{proof}
+
+\begin{proposition}\label{rho}
+For every $a\in\Gamma'$ there is exactly one $\rho(a)\in\Gamma$ with $F\circ a=\rho(a)\circ F$. If $a\notin\langle\beta'\rangle$, then $\tau_{\rho(a)}(F(\zeta))=\tau'_a(\zeta)$ for all $\zeta\in\pa\tilde M\setminus\{A'^-,a^{-1}A'^-\}$.
+\end{proposition}
+\begin{proof}
+$\rho(a)$ is unique, because only $1\in\Gamma$ acts as the identity on $\pa\tilde S$. For $a=\beta'^j$ we take $\rho(a)=\beta^{kj}$. Let $a\notin\langle\beta'\rangle$. For $g\in\Gamma$ let
+\[
+    K_g=\{\zeta\in\pa\tilde M\setminus\{A'^-,a^{-1}A'^-\}:\ F(a\zeta)=gF(\zeta),\ \tau_g(F(\zeta))=\tau'_a(\zeta)\} .
+\]
+This is a closed subset of $\pa\tilde M\setminus\{A'^-,a^{-1}A'^-\}$. If $b,ab\notin\langle\beta'\rangle$, then $bA'^+\in K_g$ for $g=\sigma(ab)\sigma(b)^{-1}$, by (\ref{F}) and since $J(\sigma(ab))-J(\sigma(b))=J'(ab)-J'(b)$. \emph{The sets $K_g$ are disjoint:} let $\zeta\in K_g\cap K_{g_1}$, $\theta=F(\zeta)$ and $h=g_1^{-1}g$. Then $h\theta=\theta$, and since $g\theta=g_1\theta$, we get $b_\theta(x,hx)=0$ for $x=g^{-1}q(g\theta)$. But an element $h\ne1$ of $\Gamma$ with the fixed point $\theta$ satisfies $b_\theta(x,hx)=\pm L(h)\ne0$. So $h=1$.
+
+$\pa\tilde M\setminus\{A'^-,a^{-1}A'^-\}$ consists of two open arcs $\mathcal A_1$, $\mathcal A_2$. Let $K$ be a compact arc in $\mathcal A_1$. By Lemma~\ref{bounded} finitely many of the sets $K_g$ contain a dense subset of $K$, so they cover $K$. Since $K$ is connected and the sets are closed and disjoint, $K$ is contained in one $K_g$. It follows that $\mathcal A_1\subset K_{g_1}$ and $\mathcal A_2\subset K_{g_2}$ for some $g_1,g_2\in\Gamma$. By continuity we have at the two common end points
+\[
+    g_1A^-=F(aA'^-)=g_2A^-,\qquad g_1F(a^{-1}A'^-)=F(A'^-)=g_2F(a^{-1}A'^-).
+\]
+So $g_1^{-1}g_2$ fixes $A^-$ and is a power of $\beta$, and it fixes $F(a^{-1}A'^-)$. This point is not $A^-$, since $a^{-1}A'^-\ne A'^-$, and it is not $A^+=F(A'^+)$, since no element of $\Gamma'$ maps $A'^-$ to $A'^+$. Hence $g_1=g_2$, and we take $\rho(a)=g_1$. By continuity $F\circ a=\rho(a)\circ F$ on $\pa\tilde M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{map}]
+By Proposition~\ref{rho} $F\circ ab=\rho(a)\rho(b)\circ F$, so $\rho$ is a homomorphism. It is injective, because $F$ is injective and only $1\in\Gamma'$ acts as the identity on $\pa\tilde M$.
+
+\emph{Lengths.} We show that $L(\rho(a))=L(a)$ for $a\in\Gamma'\setminus1$. This is clear for $a=\beta'^j$. Let $a\notin\langle\beta'\rangle$, and let $a^+$ be its attracting fixed point. By the last proof every $\zeta\in\pa\tilde M\setminus\{A'^-,a^{-1}A'^-\}$ satisfies $\tau_{\rho(a)}(F(\zeta))=\tau'_a(\zeta)$. We take $\zeta=a^+$, which is not one of the two points. Then $\tau'_a(a^+)=b_{a^+}(a^{-1}q'(a^+),q'(a^+))=L(a)>0$. Since $\rho(a)$ fixes $F(a^+)$, in the same way $\tau_{\rho(a)}(F(a^+))=\pm L(\rho(a))$. So $L(\rho(a))=L(a)=L(\kappa([a]))$, and by (H2) $[\rho(a)]=\kappa([a])$.
+
+\emph{Isomorphism.} Since $\kappa$ is onto, the image of $\rho$ meets every conjugacy class of $\Gamma$, up to inverses, and so every conjugacy class. If its index is finite, then it is $\Gamma$, because a proper subgroup of finite index does not meet all conjugacy classes. If the index were infinite, then the image would be a free group, but $\Gamma'$ is the fundamental group of a closed surface. So $\rho$ is an isomorphism.
+\end{proof}
+
+\section{Remarks and open questions}\label{secremarks}
+
+(a) \emph{The number $k_0$.} It comes only from Sections~\ref{secpartners} and~\ref{secT}. There $c_*k$ has to be larger than a multiple of $B\sqrt k$, where $c_*$ belongs to $J$ and $B$ to $h$. In principle one can compute it. In Theorem~\ref{smooth} the number $k$ depends also on the ball that is supposed to exist, and this is the reason for the condition (\ref{control}).
+
+(b) \emph{The bound for the curvature.} In Theorem~\ref{main} the number $J$ enters into the exponents in Proposition~\ref{stability}, and so into $k_0$. We do not know whether for a fixed $k$ one can omit it. In Theorem~\ref{smooth} there is no such bound. If the marked length spectra of two closed surfaces of negative curvature agree, then no bounds are necessary \cite{O,Cr}.
+
+(c) \emph{Theorem \ref{map} as a statement on two surfaces.} It does not say anything about generic metrics. If $\kappa$ preserves the lengths and is onto, if different closed geodesics of $S$ have different lengths, and if for a positive function $\omega$ of class $C^2$ with $\omega(-v)=\omega(v)$ and every smooth $\varphi$ the integrals of $\varphi\,\omega$ over the closed geodesics $\kappa(c')$ are the integrals of a tensor of class $C^2$ on $M$ that depends linearly on $\varphi$, then by Theorem~\ref{map} and the theorem of Otal and Croke $\kappa$ comes from an isometry. For $\omega(v)=\hat g(v,v)$ the last assumption is a linear form of the statement that every small change of the metric of $S$ in one of the directions $\varphi\hat g$ can be matched by a change of the metric of $M$.
+
+(d) \emph{Higher dimensions.} We expect that Sections~\ref{seclivshits} to~\ref{secT} work with small changes in every dimension. In Section~\ref{secone} we use that the stable and the unstable foliation are of class $C^1$, and in Section~\ref{secid} that the stable and the unstable direction have dimension one. In higher dimensions the foliations are of class $C^1$ for strictly $\frac14$-pinched metrics, but in general they are not. We do not treat higher dimensions here.
+
+As far as we know, the following questions are open.
+
+\begin{question}
+Is a generic smooth metric of negative curvature on a closed surface determined by its set of lengths among \emph{all} smooth closed surfaces of negative curvature? In other words, can the condition \textup{(\ref{control})} in Theorem~\ref{smooth} be omitted?
+\end{question}
+
+\begin{question}
+Can one choose the number $k_0$ in Theorem~\ref{main} independently of $J$ and of the metric $h$? Then for $k\ge k_0$ one could omit the condition \textup{(\ref{bounds})}, by Baire's theorem with $J=1,2,3,\dots$
+\end{question}
+
+\begin{question}
+Let $N$ be a closed manifold of dimension at least three that has a metric of negative curvature. Does the set of lengths determine a generic negatively curved metric on $N$ among all closed negatively curved manifolds?
+\end{question}
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}\small
+\bibitem{Ab} R. Abraham, \emph{Bumpy metrics}, Global Analysis (Berkeley, 1968), Proc. Sympos. Pure Math. 14, Amer. Math. Soc., 1970, 1--3.
+\bibitem{An} D. V. Anosov, \emph{Generic properties of closed geodesics}, Math. USSR-Izv. 21 (1983), 1--29.
+\bibitem{BK} K. Burns and A. Katok, \emph{Manifolds with nonpositive curvature}, Ergodic Theory Dynam. Systems 5 (1985), 307--317.
+\bibitem{CdV} Y. Colin de Verdi\`ere, \emph{Spectre du laplacien et longueurs des g\'eod\'esiques p\'eriodiques I, II}, Compositio Math. 27 (1973), 83--106, 159--184.
+\bibitem{Cr} C. Croke, \emph{Rigidity for surfaces of nonpositive curvature}, Comment. Math. Helv. 65 (1990), 150--169.
+\bibitem{CDS} C. B. Croke, N. S. Dairbekov and V. A. Sharafutdinov, \emph{Local boundary rigidity of a compact Riemannian manifold with curvature bounded above}, Trans. Amer. Math. Soc. 352 (2000), 3937--3956.
+\bibitem{CS} C. Croke and V. Sharafutdinov, \emph{Spectral rigidity of a compact negatively curved manifold}, Topology 37 (1998), 1265--1273.
+\bibitem{DA} I. D'Ambrosio, \emph{Marked length spectrum rigidity holds outside a set of infinite codimension}, 2026, \href{https://zenodo.org/records/25591651}{Zenodo 25591651}
+\bibitem{DDRO} J. DeWitt, S. Durham, J. Marshall Reber and T. A. O'Hare, \emph{An approximate Livshits theorem and local length spectrum rigidity}, \href{https://arxiv.org/abs/2609.23762v2}{arXiv:2609.23762v2}
+\bibitem{DJ} D. Dolgopyat and D. Jakobson, \emph{On small gaps in the length spectrum}, J. Mod. Dyn. 10 (2016), 339--352.
+\bibitem{DKc} K. Drach and V. Kaloshin, \emph{Unmarked spectral rigidity of expanding circle maps}, \href{https://arxiv.org/abs/2511.17452v3}{arXiv:2511.17452v3}
+\bibitem{DK} K. Drach and V. Kaloshin, \emph{Prevalence of sparsity for negatively curved metrics}, \href{https://arxiv.org/abs/2610.12351}{arXiv:2610.12351}
+\bibitem{DG} J. J. Duistermaat and V. W. Guillemin, \emph{The spectrum of positive elliptic operators and periodic bicharacteristics}, Invent. Math. 29 (1975), 39--79.
+\bibitem{GoelCA} D. Goel, \emph{The Burns--Katok (1985) conjecture holds for an open dense set of metrics, and up to finite ambiguity for all}, 2027, \href{https://doi.org/10.5281/zenodo.25859672}{doi:10.5281/zenodo.25859672}
+\bibitem{GoL} S. Gou\"ezel and T. Lefeuvre, \emph{Classical and microlocal analysis of the X-ray transform on Anosov manifolds}, Anal. PDE 14 (2021), 301--322.
+\bibitem{Gu} C. Guillarmou, \emph{Invariant distributions and X-ray transform for Anosov flows}, J. Differential Geom. 105 (2017), 177--208.
+\bibitem{GKL} C. Guillarmou, G. Knieper and T. Lefeuvre, \emph{Geodesic stretch, pressure metric and marked length spectrum rigidity}, Ergodic Theory Dynam. Systems 42 (2022), 974--1022.
+\bibitem{GL} C. Guillarmou and T. Lefeuvre, \emph{The marked length spectrum of Anosov manifolds}, Ann. of Math. (2) 190 (2019), 321--344.
+\bibitem{GK} V. Guillemin and D. Kazhdan, \emph{Some inverse spectral results for negatively curved $2$-manifolds}, Topology 19 (1980), 301--312.
+\bibitem{HP} M. W. Hirsch and C. C. Pugh, \emph{Smoothness of horocycle foliations}, J. Differential Geom. 10 (1975), 225--238.
+\bibitem{Ho} E. Hopf, \emph{Statistik der L\"osungen geod\"atischer Probleme vom unstabilen Typus. II}, Math. Ann. 117 (1940), 590--608.
+\bibitem{Hu} T. Humbert, \emph{Local unmarked length spectrum rigidity for hyperbolic surfaces}, \href{https://arxiv.org/abs/2609.29188}{arXiv:2609.29188}
+\bibitem{Ka} S. Katok, \emph{Approximate solutions of cohomological equations associated with some Anosov flows}, Ergodic Theory Dynam. Systems 10 (1990), 367--379.
+\bibitem{LMNR} C. J. Leininger, D. B. McReynolds, W. D. Neumann and A. W. Reid, \emph{Length and eigenvalue equivalence}, Int. Math. Res. Not. IMRN 2007, no.~24, Art. ID rnm135, \href{https://arxiv.org/abs/math/0606343}{arXiv:math/0606343}
+\bibitem{LT} A. O. Lopes and P. Thieullen, \emph{Sub-actions for Anosov flows}, Ergodic Theory Dynam. Systems 25 (2005), 605--628.
+\bibitem{OSY1} L. Oksanen, M. Salo and L. Ylinen, \emph{One can hear the shape of a generic closed surface}, \href{https://hexagonmath.org/abs/2612.06799}{hexagon:2612.06799}
+\bibitem{OSY2} L. Oksanen, M. Salo and L. Ylinen, \emph{One can hear the shape of a generic closed manifold}, \href{https://hexagonmath.org/abs/2612.06871}{hexagon:2612.06871}
+\bibitem{O} J.-P. Otal, \emph{Le spectre marqu\'e des longueurs des surfaces \`a courbure n\'egative}, Ann. of Math. (2) 131 (1990), 151--162.
+\bibitem{PS} M. Pollicott and R. Sharp, \emph{Livsic theorems, maximizing measures and the stable norm}, Dyn. Syst. 19 (2004), 75--88.
+\bibitem{Sch} E. Schenck, \emph{Exponential gaps in the length spectrum}, J. Mod. Dyn. 16 (2020), 207--223.
+\bibitem{Su} T. Sunada, \emph{Riemannian coverings and isospectral manifolds}, Ann. of Math. (2) 121 (1985), 169--186.
+\bibitem{V} M.-F. Vign\'eras, \emph{Vari\'et\'es riemanniennes isospectrales et non isom\'etriques}, Ann. of Math. (2) 112 (1980), 21--32.
+\bibitem{W} S. Wolpert, \emph{The length spectra as moduli for compact Riemann surfaces}, Ann. of Math. (2) 109 (1979), 323--351.
+\end{thebibliography}
+\end{document}

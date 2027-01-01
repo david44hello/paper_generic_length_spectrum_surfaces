@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "Wolpert's (1979) Length Spectrum Theorem Holds for Generic Surfaces of Variable Negative Curvature"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2027-01-01
+doi: "10.5281/zenodo.25868989"
+repository-code: "https://github.com/david44hello/paper_generic_length_spectrum_surfaces"
