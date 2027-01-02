@@ -14,7 +14,7 @@ Wolpert proved in 1979 that a generic closed orientable hyperbolic surface is de
 
 - `paper/generic_length_spectrum_surfaces_v2.pdf`: the paper (v2, 61 pages).
 - `paper/generic_length_spectrum_surfaces_v2.tex`: its LaTeX source.
-- `lean/`: placeholder folder (will hold the Lean proof of this paper when available).
+- `lean/`: Lean 4 formalization files (see `lean/README.md`).
 - `SHA256SUMS`: checksums of the files.
 
 Earlier versions remain available at their tags.
@@ -22,6 +22,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
